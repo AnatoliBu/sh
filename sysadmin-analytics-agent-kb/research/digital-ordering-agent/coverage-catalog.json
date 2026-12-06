@@ -424,6 +424,11 @@
       "scope": "Secondary Russian fiscal operator guidance distinguishing promotional zero-price item from unconditional gift; verify current legal applicability",
       "title": "Как правильно провести по кассе промо товар в подарок",
       "url": "https://platformaofd.ru/articles/kak-pravilno-provesti-po-kasse-promo-tovar-v-podarok/"
+    },
+    "DS1": {
+      "scope": "Shopify order/product amount-off rules, minimum purchase basis and allocation; platform-specific",
+      "title": "Amount off discounts",
+      "url": "https://help.shopify.com/en/manual/discounts/discount-types/percentage-fixed-amount"
     }
   },
   "candidates": [
@@ -6120,6 +6125,670 @@
         "GP4"
       ],
       "suggested_priority": "P0"
+    },
+    {
+      "id": "DE001",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Identify configured discount ID/code, automatic/manual mechanism, scope, active state and authorization",
+      "evidence": "D DS1 CG3",
+      "source_ids": [
+        "DS1",
+        "CG3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE002",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Fixed amount vs percentage; distinguish configured value from user-supplied open discount if supported",
+      "evidence": "D DS1 CG3",
+      "source_ids": [
+        "DS1",
+        "CG3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE003",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Minimum eligible spend before/equal/after threshold at currency precision; maximum if supported",
+      "evidence": "D DS1",
+      "source_ids": [
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE004",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Qualification basis gross vs net; item promotions before order discount; exclude/include other order discounts per policy",
+      "evidence": "D DS1",
+      "source_ids": [
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE005",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Threshold basis for regular items, combos, item gifts, combo gifts and paid modifiers; zero and nominal price",
+      "evidence": "D DS1 GP1",
+      "source_ids": [
+        "DS1",
+        "GP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE006",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Minimum/maximum qualifying quantity; physical units vs top-level lines vs distinct products",
+      "evidence": "D DS1",
+      "source_ids": [
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE007",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Required products/categories/combos; excluded products, modifiers and non-discountable items",
+      "evidence": "D DS1 CG3",
+      "source_ids": [
+        "DS1",
+        "CG3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE008",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Eligibility scope differs from discountable amount scope; qualifying item need not receive discount",
+      "evidence": "D DS1 CG3",
+      "source_ids": [
+        "DS1",
+        "CG3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE009",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Restaurant, brand, market, currency, channel, fulfillment and order type restrictions",
+      "evidence": "D DS1 CG6",
+      "source_ids": [
+        "DS1",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE010",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Activation/expiration boundaries using configured time zone and actual rule precision",
+      "evidence": "D DS1 FT2",
+      "source_ids": [
+        "DS1",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE011",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "ASAP vs custom: compare submission time, promised time or other applicable temporal axis; no assumed policy",
+      "evidence": "D DS1 FT13",
+      "source_ids": [
+        "DS1",
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE012",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Weekly time windows, overnight interval, holiday override and DST if supported",
+      "evidence": "D DS1 FT2",
+      "source_ids": [
+        "DS1",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE013",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Customer segment, first order, loyalty status and guest vs authenticated identity if supported",
+      "evidence": "D DS1",
+      "source_ids": [
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE014",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Per-customer, global and per-order usage caps; boundary and repeat application",
+      "evidence": "D DS1",
+      "source_ids": [
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE015",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Combination of AND/OR conditions, precedence, missing attributes and empty eligibility scope",
+      "evidence": "D DS1 CG6",
+      "source_ids": [
+        "DS1",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE016",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Unknown, inactive, expired, case/whitespace normalization of code as local contract defines",
+      "evidence": "D DS1 CG6",
+      "source_ids": [
+        "DS1",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE017",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Automatic and code-based eligibility agree only when their rules are equivalent",
+      "evidence": "D DS1 CG6",
+      "source_ids": [
+        "DS1",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE018",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Removing qualifying item, reducing quantity, changing store/mode/time or applying gift invalidates eligibility when required",
+      "evidence": "D DS1 DD2",
+      "source_ids": [
+        "DS1",
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE019",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Available-discount discovery versus application: offered discount must be eligible under identical context if contract promises this",
+      "evidence": "D DS1 CG3",
+      "source_ids": [
+        "DS1",
+        "CG3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DE020",
+      "section": "Order discount eligibility",
+      "scope": "core",
+      "target": "Forged eligibility, discount ID from another store, arbitrary percentage or amount: server independently validates",
+      "evidence": "D DS1 DD2",
+      "source_ids": [
+        "DS1",
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC001",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Percentage calculated on locally defined eligible base; zero, fractional, 100%, negative and above-max percentage",
+      "evidence": "D S6 CG3",
+      "source_ids": [
+        "S6",
+        "CG3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC002",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Fixed discount in major/minor currency units; negative, zero, exact subtotal and exceeding subtotal",
+      "evidence": "D S6 DS1",
+      "source_ids": [
+        "S6",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC003",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Cap, reject or other documented policy when discount exceeds eligible base; no unauthorized negative payable",
+      "evidence": "D S6 DS1",
+      "source_ids": [
+        "S6",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC004",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Maximum monetary saving for percentage discount, minimum discount and threshold boundaries if supported",
+      "evidence": "D S6",
+      "source_ids": [
+        "S6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC005",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Rounding mode and phase: half-even vs half-up, line vs aggregate; exact tie cases",
+      "evidence": "D CG3 S6",
+      "source_ids": [
+        "CG3",
+        "S6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC006",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Order-level discount allocated to lines by documented algorithm; proportional vs equal vs other",
+      "evidence": "D S6 DS1",
+      "source_ids": [
+        "S6",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC007",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Allocation sum equals effective discount, subject to local currency rounding; deterministic residue handling",
+      "evidence": "D S6 DS1",
+      "source_ids": [
+        "S6",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC008",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Allocation on unequal lines, tiny values, quantity >1, split/merge and excluded lines",
+      "evidence": "D S6 DS1",
+      "source_ids": [
+        "S6",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC009",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "No allocation beyond eligible line capacity or below applicable fiscal floor; redistribute unused amount per contract",
+      "evidence": "D S6 DS1",
+      "source_ids": [
+        "S6",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC010",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Combo parent discount vs child allocation; no double reduction in flattened representation",
+      "evidence": "D CG3 GP2",
+      "source_ids": [
+        "CG3",
+        "GP2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC011",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Item gift and combo gift at 0, minor/major unit and paid extras: discountability and floor independent of gift eligibility",
+      "evidence": "D GP1 GP2 CG4",
+      "source_ids": [
+        "GP1",
+        "GP2",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC012",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Discounts on paid modifiers, upgrades and extras: include/exclude and allocation per parent",
+      "evidence": "D S6 CG3",
+      "source_ids": [
+        "S6",
+        "CG3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC013",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Order vs item discounts and fixed vs percentage ordering; order of operations verified by noncommutative example",
+      "evidence": "D S6 CG6",
+      "source_ids": [
+        "S6",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC014",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Multiple order discounts percentage+percentage: same base additive vs sequential compounding vs exclusive",
+      "evidence": "D CG6",
+      "source_ids": [
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC015",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Multiple fixed discounts or fixed+percent: limits, sequence, duplicate ID and combination configuration",
+      "evidence": "D CG6 S6",
+      "source_ids": [
+        "CG6",
+        "S6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC016",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Incompatible discounts: reject, keep existing, choose best or other configured resolution; deterministic tie",
+      "evidence": "D CG6",
+      "source_ids": [
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC017",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Compatibility direction: A allows B but B excludes A; automatic versus explicit priority",
+      "evidence": "D CG6",
+      "source_ids": [
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC018",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Pre-/post-tax discounts, inclusive/exclusive tax and mixed tax rates; verify rounding and allocation",
+      "evidence": "D S7 GP3",
+      "source_ids": [
+        "S7",
+        "GP3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC019",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Tip base before/after order discount; fixed tip vs percentage recomputation",
+      "evidence": "D TP1 DS1",
+      "source_ids": [
+        "TP1",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC020",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Delivery fee, service charge and shipping discounts separate from merchandise discount unless local contract includes them",
+      "evidence": "D DS1 CG6",
+      "source_ids": [
+        "DS1",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC021",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Monetary throttling and minimum-order/free-delivery thresholds before/after discount; physical workload unaffected absent special policy",
+      "evidence": "D GP1 FT8",
+      "source_ids": [
+        "GP1",
+        "FT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DC022",
+      "section": "Order discount calculation and allocation",
+      "scope": "core",
+      "target": "Currency conversion or mismatch, zero/two/three decimal scales, overflow and serialization precision",
+      "evidence": "D DS1 S6",
+      "source_ids": [
+        "DS1",
+        "S6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV001",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Price/validate/submit under identical snapshot return coherent effective discount, base and payable",
+      "evidence": "D DD2 DS1",
+      "source_ids": [
+        "DD2",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV002",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Discount becomes expired between quote and submit; reject/recompute/confirm per contract",
+      "evidence": "D DD2 DS1",
+      "source_ids": [
+        "DD2",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV003",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Subtotal crosses eligibility threshold after quantity, modifier, combo or gift edit; no stale discount",
+      "evidence": "D DD2 DS1",
+      "source_ids": [
+        "DD2",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV004",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Promotion configuration changes after quote: version/snapshot semantics and error cause",
+      "evidence": "D DD2 DS1",
+      "source_ids": [
+        "DD2",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV005",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Applying/removing one discount changes eligibility or compatibility of another; recompute whole dependency set",
+      "evidence": "D DD2 CG6",
+      "source_ids": [
+        "DD2",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV006",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Discount and gift qualification dependency; avoid circular evaluation or unstable oscillation",
+      "evidence": "D DS1 CG4",
+      "source_ids": [
+        "DS1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV007",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Same discount code applied twice or retry after ambiguous result; no duplicate reduction",
+      "evidence": "D DD2 DS1",
+      "source_ids": [
+        "DD2",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV008",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Concurrent redemption of final usage slot: atomic limit or documented eventual policy",
+      "evidence": "D DS1 S4",
+      "source_ids": [
+        "DS1",
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV009",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Reserve/consume/release coupon on quote, validation, submit, failure, expiration and cancel per contract",
+      "evidence": "D DS1 S4",
+      "source_ids": [
+        "DS1",
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV010",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Persist original/effective discount, per-line allocation, IDs and calculation basis where required",
+      "evidence": "D S6 S7",
+      "source_ids": [
+        "S6",
+        "S7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV011",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Partial cancellation/refund: allocation retained or recalculated per contract; never refund uncharged amount",
+      "evidence": "D S6 S7",
+      "source_ids": [
+        "S6",
+        "S7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV012",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Invalid discount cannot create unintended order, consume entitlement or reserve capacity",
+      "evidence": "D DD2 DS1",
+      "source_ids": [
+        "DD2",
+        "DS1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV013",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Report ineligible reason and accepted/rejected promotion set; verify field-level assertions beyond HTTP status",
+      "evidence": "D DD2 CG6",
+      "source_ids": [
+        "DD2",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DV014",
+      "section": "Order discount validation and lifecycle",
+      "scope": "core",
+      "target": "Audit exact selected rule and monetary outputs across all four object contexts and mixed orders",
+      "evidence": "D DS1 CG6",
+      "source_ids": [
+        "DS1",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
     }
   ],
   "extensions": [
@@ -6141,6 +6810,16 @@
         "GP"
       ],
       "count": 49,
+      "as_of": "2026-12-06"
+    },
+    {
+      "path": "sysadmin-analytics-agent-kb/research/digital-ordering-agent/order-discounts.md",
+      "prefixes": [
+        "DE",
+        "DC",
+        "DV"
+      ],
+      "count": 56,
       "as_of": "2026-12-06"
     }
   ]
