@@ -5,11 +5,23 @@ or extend a corporate ordering test suite. The agent must have authorized
 access to the product repositories and test platform. No corporate material
 belongs in this public repository.
 
+## Migration-first entrypoint
+
+For migration of Digital Ordering out of a monolith, follow the
+[migration playbook](migration-playbook.md) before the general audit workflow.
+Complete the questionnaire against the monolith, review industry references,
+cover and run the legacy business scenarios, freeze the baseline, then run
+shared scenarios on microservices and separately audit distributed risks.
+Use [migration-parity.schema.json](migration-parity.schema.json) for comparisons.
+The monolith is an observable reference, not automatically the correct oracle;
+keep approved behavior, actual legacy result and intentional changes distinct.
+
 ## Inputs and reading order
 
 1. Read this file and [product discovery questionnaire](questionnaire.md).
    Fill a corporate-local copy of [questionnaire-template.json](questionnaire-template.json)
-   from actual product evidence before normative coverage conclusions.
+   against the monolith first, if migrating, from actual product evidence before
+   normative coverage conclusions. Keep target answers separate.
 2. Use [verified reference notes](reference-notes.md),
    [order composition object contexts](order-composition-contexts.md), and
    [tips and nominal-price gifts](tips-and-nominal-gifts.md), and
@@ -232,6 +244,8 @@ the public catalog's suggested priority alone.
 ## Ready-to-run task for the corporate agent
 
 Read this handoff and complete the product discovery questionnaire first.
+For migration work, use the migration playbook: baseline monolith coverage,
+freeze reusable scenarios, compare target behavior, then test distributed risks.
 Then compare with verified reference notes and catalog. Use available corporate
 repo and test-platform tools to reconstruct the supported ordering domain, map
 local rules to industry candidates, and inspect existing coverage at assertion

@@ -58,6 +58,22 @@
         "questionnaire_locator": {
           "type": "string",
           "description": "Corporate-local filled questionnaire reference; never export it to public storage."
+        },
+        "implementation": {
+          "enum": [
+            "monolith",
+            "microservices",
+            "other"
+          ],
+          "description": "Use separate audit results per implementation with common local obligation and partition IDs."
+        },
+        "baseline_revision": {
+          "type": "string",
+          "description": "Pinned legacy baseline revision when comparing implementations."
+        },
+        "configuration_snapshot": {
+          "type": "string",
+          "description": "Corporate-local fixture/configuration snapshot reference."
         }
       },
       "additionalProperties": false

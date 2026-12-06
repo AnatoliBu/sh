@@ -6,6 +6,17 @@ test checklist and not a survey for the human user to complete manually.
 Use [questionnaire-template.json](questionnaire-template.json) as the
 fillable artifact; keep the filled copy exclusively in corporate storage.
 
+## Migration-first protocol
+
+For a monolith-to-microservices migration, answer Q001–Q057 against the
+monolith first (Q051 remains deferred; Q052 is payment boundary only).
+Use code and repeatable non-production experiments to establish actual behavior.
+Preserve intended rule and observed result separately. Freeze the first-pass
+answers with revision and configuration metadata. Answer Q058–Q063 during
+target discovery; reuse the earlier domain questions against the new design
+without overwriting the monolith answers. Follow the
+[migration coverage playbook](migration-playbook.md) for phase gates and parity.
+
 ## Protocol and phase gates
 
 1. Read local instructions, scope and accessible requirements/contracts/code.
@@ -173,3 +184,19 @@ Filled questionnaire → local requirement ID → atomic partitions → specific
 reference candidate IDs → existing test IDs/assertions → gaps → new tests →
 execution evidence. Keep local-only requirements and unresolved reference
 leads visible. The catalog is a discovery aid, never a mandatory feature list.
+
+## Migration baseline and target architecture
+
+| ID | Stage | Question | Required answer detail | Candidate groups |
+| --- | --- | --- | --- | --- |
+| Q053 | monolith_baseline | What exact monolith revision, configuration and runtime are the migration baseline? | Commit/build, API version, flags, region, store and channel variants; approved non-production environment, baseline capture date and data snapshot. | O, X, OV |
+| Q054 | monolith_baseline | Which observable behaviors must be preserved, and which intentional changes are approved? | External contracts, client expectations, known defects, compatibility commitments, owner-approved exceptions with expected new behavior. | O, X, OV |
+| Q055 | monolith_baseline | How can equivalent data, time and dependency responses be established for both implementations? | Deterministic clock, time zone, logical IDs, menu/config/stock snapshots, promo entitlement, capacity and provider stubs; reset/isolation strategy. | FT, AT, ST, CP, KP, DT, GF, DV |
+| Q056 | monolith_baseline | Which existing tests can run through a stable business API on either target? | Test platform IDs, fixtures, assertions, adapter requirements, reusable scenario definitions, execution limits; distinguish monolith internals. | OC, OV, O, TV |
+| Q057 | monolith_baseline | How are monolith observations captured without treating existing bugs as requirements? | Approved rule vs actual result, repeatability, observation evidence, defect/exception disposition; record unavailable evidence. | OV, O, X |
+| Q058 | target_discovery | Which capabilities and data owners move into which services, and what are their boundary contracts? | Monolith operation to target service map; API/event version, dependency, data authority and transaction boundaries; confirm actual design. | O, X, OV |
+| Q059 | target_discovery | Which operations now span transactions or asynchronous steps? | Commit points, accepted/pending/terminal semantics, message guarantees, retries, compensation, reconciliation, visibility and bounded consistency. | X, O, CP, DV, GF |
+| Q060 | target_discovery | How do clients route between legacy and new paths during rollout and rollback? | If applicable, routing granularity, sticky ownership, version compatibility, in-flight orders, feature flags, rollback/replay behavior and data ownership. | X, O, OV |
+| Q061 | target_discovery | What are the allowed observable differences and comparison tolerances? | Field-level exact/normalized/tolerant/ignored rules, IDs, clocks, ordering, latency and eventual-state deadlines; explicit business approval. | O, OV, TV, AT, ST |
+| Q062 | target_discovery | What failures, concurrency and performance risks are introduced by the actual target design? | Dependency graph, failure modes, timeout/retry budget, message ordering/duplicates, contention, latency/load SLO and safe test environment. | X, CP, TV, O |
+| Q063 | target_discovery | How will migration acceptance, monitoring and rollback be decided? | Owner-approved critical scenario set, unresolved mismatches, independent evidence, cutover metrics, thresholds, stop/rollback rules; no invented SLA. | O, X, OV |

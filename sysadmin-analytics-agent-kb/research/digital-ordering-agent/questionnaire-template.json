@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "notice": "Blank questionnaire template. Fill only inside approved corporate environment. No local facts are asserted here.",
+  "notice": "Blank questionnaire. Fill first against the monolith, record intended vs observed behavior, then answer target discovery questions against the actual microservice design. Filled copies stay inside approved corporate storage.",
   "catalog_path": "coverage-catalog.json",
   "status_values": [
     "confirmed",
@@ -33,7 +33,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q002",
@@ -50,7 +51,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q003",
@@ -67,7 +69,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q004",
@@ -84,7 +87,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q005",
@@ -101,7 +105,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q006",
@@ -118,7 +123,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q007",
@@ -135,7 +141,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q008",
@@ -152,7 +159,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q009",
@@ -170,7 +178,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q010",
@@ -187,7 +196,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q011",
@@ -203,7 +213,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q012",
@@ -220,7 +231,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q013",
@@ -236,7 +248,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q014",
@@ -252,7 +265,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q015",
@@ -269,7 +283,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q016",
@@ -285,7 +300,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q017",
@@ -301,7 +317,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q018",
@@ -318,7 +335,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q019",
@@ -334,7 +352,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q020",
@@ -350,7 +369,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q021",
@@ -366,7 +386,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q022",
@@ -382,7 +403,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q023",
@@ -397,7 +419,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q024",
@@ -414,7 +437,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q025",
@@ -432,7 +456,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q026",
@@ -449,7 +474,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q027",
@@ -465,7 +491,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q028",
@@ -481,7 +508,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q029",
@@ -497,7 +525,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q030",
@@ -514,7 +543,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q031",
@@ -532,7 +562,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q032",
@@ -549,7 +580,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q033",
@@ -567,7 +599,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q034",
@@ -584,7 +617,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q035",
@@ -602,7 +636,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q036",
@@ -618,7 +653,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q037",
@@ -635,7 +671,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q038",
@@ -652,7 +689,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q039",
@@ -668,7 +706,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q040",
@@ -685,7 +724,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q041",
@@ -703,7 +743,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q042",
@@ -721,7 +762,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q043",
@@ -737,7 +779,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q044",
@@ -754,7 +797,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q045",
@@ -770,7 +814,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q046",
@@ -786,7 +831,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q047",
@@ -803,7 +849,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q048",
@@ -819,7 +866,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q049",
@@ -836,7 +884,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q050",
@@ -853,7 +902,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q051",
@@ -869,7 +919,8 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
-      "local_obligation_ids": []
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
     },
     {
       "id": "Q052",
@@ -884,7 +935,230 @@
       "answer": null,
       "evidence": [],
       "open_issues": [],
+      "local_obligation_ids": [],
+      "stage": "monolith_baseline"
+    },
+    {
+      "id": "Q053",
+      "section": "Migration baseline and target architecture",
+      "scope": "migration",
+      "stage": "monolith_baseline",
+      "question": "What exact monolith revision, configuration and runtime are the migration baseline?",
+      "answer_expected": "Commit/build, API version, flags, region, store and channel variants; approved non-production environment, baseline capture date and data snapshot.",
+      "candidate_prefixes": [
+        "O",
+        "X",
+        "OV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q054",
+      "section": "Migration baseline and target architecture",
+      "scope": "migration",
+      "stage": "monolith_baseline",
+      "question": "Which observable behaviors must be preserved, and which intentional changes are approved?",
+      "answer_expected": "External contracts, client expectations, known defects, compatibility commitments, owner-approved exceptions with expected new behavior.",
+      "candidate_prefixes": [
+        "O",
+        "X",
+        "OV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q055",
+      "section": "Migration baseline and target architecture",
+      "scope": "migration",
+      "stage": "monolith_baseline",
+      "question": "How can equivalent data, time and dependency responses be established for both implementations?",
+      "answer_expected": "Deterministic clock, time zone, logical IDs, menu/config/stock snapshots, promo entitlement, capacity and provider stubs; reset/isolation strategy.",
+      "candidate_prefixes": [
+        "FT",
+        "AT",
+        "ST",
+        "CP",
+        "KP",
+        "DT",
+        "GF",
+        "DV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q056",
+      "section": "Migration baseline and target architecture",
+      "scope": "migration",
+      "stage": "monolith_baseline",
+      "question": "Which existing tests can run through a stable business API on either target?",
+      "answer_expected": "Test platform IDs, fixtures, assertions, adapter requirements, reusable scenario definitions, execution limits; distinguish monolith internals.",
+      "candidate_prefixes": [
+        "OC",
+        "OV",
+        "O",
+        "TV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q057",
+      "section": "Migration baseline and target architecture",
+      "scope": "migration",
+      "stage": "monolith_baseline",
+      "question": "How are monolith observations captured without treating existing bugs as requirements?",
+      "answer_expected": "Approved rule vs actual result, repeatability, observation evidence, defect/exception disposition; record unavailable evidence.",
+      "candidate_prefixes": [
+        "OV",
+        "O",
+        "X"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q058",
+      "section": "Migration baseline and target architecture",
+      "scope": "migration",
+      "stage": "target_discovery",
+      "question": "Which capabilities and data owners move into which services, and what are their boundary contracts?",
+      "answer_expected": "Monolith operation to target service map; API/event version, dependency, data authority and transaction boundaries; confirm actual design.",
+      "candidate_prefixes": [
+        "O",
+        "X",
+        "OV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q059",
+      "section": "Migration baseline and target architecture",
+      "scope": "migration",
+      "stage": "target_discovery",
+      "question": "Which operations now span transactions or asynchronous steps?",
+      "answer_expected": "Commit points, accepted/pending/terminal semantics, message guarantees, retries, compensation, reconciliation, visibility and bounded consistency.",
+      "candidate_prefixes": [
+        "X",
+        "O",
+        "CP",
+        "DV",
+        "GF"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q060",
+      "section": "Migration baseline and target architecture",
+      "scope": "migration",
+      "stage": "target_discovery",
+      "question": "How do clients route between legacy and new paths during rollout and rollback?",
+      "answer_expected": "If applicable, routing granularity, sticky ownership, version compatibility, in-flight orders, feature flags, rollback/replay behavior and data ownership.",
+      "candidate_prefixes": [
+        "X",
+        "O",
+        "OV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q061",
+      "section": "Migration baseline and target architecture",
+      "scope": "migration",
+      "stage": "target_discovery",
+      "question": "What are the allowed observable differences and comparison tolerances?",
+      "answer_expected": "Field-level exact/normalized/tolerant/ignored rules, IDs, clocks, ordering, latency and eventual-state deadlines; explicit business approval.",
+      "candidate_prefixes": [
+        "O",
+        "OV",
+        "TV",
+        "AT",
+        "ST"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q062",
+      "section": "Migration baseline and target architecture",
+      "scope": "migration",
+      "stage": "target_discovery",
+      "question": "What failures, concurrency and performance risks are introduced by the actual target design?",
+      "answer_expected": "Dependency graph, failure modes, timeout/retry budget, message ordering/duplicates, contention, latency/load SLO and safe test environment.",
+      "candidate_prefixes": [
+        "X",
+        "CP",
+        "TV",
+        "O"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q063",
+      "section": "Migration baseline and target architecture",
+      "scope": "migration",
+      "stage": "target_discovery",
+      "question": "How will migration acceptance, monitoring and rollback be decided?",
+      "answer_expected": "Owner-approved critical scenario set, unresolved mismatches, independent evidence, cutover metrics, thresholds, stop/rollback rules; no invented SLA.",
+      "candidate_prefixes": [
+        "O",
+        "X",
+        "OV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
       "local_obligation_ids": []
     }
-  ]
+  ],
+  "migration_protocol": {
+    "first_pass": "monolith_baseline",
+    "second_pass": "target_discovery",
+    "target_question_reuse": "Reuse Q001–Q052 when comparing new behavior; keep separate target answers or a separately versioned copy, never overwrite monolith observations.",
+    "baseline_metadata": {
+      "target": "monolith",
+      "revision": null,
+      "environment": null,
+      "configuration_snapshot": null,
+      "as_of": null
+    },
+    "answer_distinction": "Answer must distinguish normative rule, observed implementation/result, and any approved change; cite evidence separately."
+  }
 }
