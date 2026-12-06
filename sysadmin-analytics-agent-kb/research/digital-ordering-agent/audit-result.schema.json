@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Digital Ordering local coverage audit",
+  "type": "object",
+  "required": [
+    "scope",
+    "candidate_dispositions",
+    "local_obligations",
+    "gaps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "type": "object",
+      "required": [
+        "repositories",
+        "platform_scopes",
+        "limitations"
+      ],
+      "properties": {
+        "repositories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "locator",
+              "revision"
+            ],
+            "properties": {
+              "locator": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "platform_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "environments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "candidate_dispositions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "applicability",
+          "rationale",
+          "local_ids"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "pattern": "^(M|C|O|X|P|OC|FT|AT|ST|CP|OV|TH|KP|DT|TV)[0-9]{3}$"
+          },
+          "applicability": {
+            "enum": [
+              "applicable",
+              "not_applicable",
+              "unknown",
+              "disputed",
+              "deferred"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "local_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "local_obligations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "feature",
+          "rule",
+          "authority",
+          "evidence",
+          "partitions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "feature": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authority": {
+            "enum": [
+              "confirmed",
+              "observed_only",
+              "unknown",
+              "disputed"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          },
+          "partitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "conditions",
+                "expected",
+                "oracle_basis",
+                "design_status",
+                "execution_status",
+                "tests"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "conditions": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "expected": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "oracle_basis": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "design_status": {
+                  "enum": [
+                    "covered",
+                    "partial",
+                    "uncovered",
+                    "unknown",
+                    "disputed"
+                  ]
+                },
+                "execution_status": {
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "flaky",
+                    "skipped",
+                    "stale",
+                    "not_run",
+                    "unknown",
+                    "mixed"
+                  ]
+                },
+                "tests": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/test"
+                  }
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "local_id",
+          "partition_ids",
+          "kind",
+          "priority",
+          "rationale",
+          "proposed_check"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "partition_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kind": {
+            "enum": [
+              "missing_test",
+              "partial_assertion",
+              "weak_oracle",
+              "disabled_or_flaky",
+              "missing_execution",
+              "requirement_unknown",
+              "contract_conflict",
+              "access_blocker",
+              "suspected_defect",
+              "confirmed_defect",
+              "duplicate"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "unrated"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "proposed_check": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "test_id",
+          "local_id",
+          "partition_ids",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "test_id": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string"
+          },
+          "partition_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "implemented",
+              "executed",
+              "blocked"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": [
+        "kind",
+        "locator",
+        "summary"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "approved_requirement",
+            "api_contract",
+            "configuration",
+            "owner_decision",
+            "code",
+            "observation",
+            "test",
+            "run",
+            "other"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "test": {
+      "type": "object",
+      "required": [
+        "test_id",
+        "locator",
+        "layer",
+        "assertions",
+        "enabled",
+        "execution_status"
+      ],
+      "properties": {
+        "test_id": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "layer": {
+          "enum": [
+            "unit",
+            "component",
+            "api",
+            "contract",
+            "integration",
+            "e2e",
+            "manual",
+            "other"
+          ]
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "execution_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "flaky",
+            "skipped",
+            "stale",
+            "not_run",
+            "unknown",
+            "mixed"
+          ]
+        },
+        "run_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

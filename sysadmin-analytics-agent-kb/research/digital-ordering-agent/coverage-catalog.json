@@ -1,0 +1,4822 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-06",
+  "source_commit": "ff70fd43d50b452771c845fa8f25c170935dd801",
+  "source_path": "sysadmin-analytics-agent-kb/research/digital-ordering-qa-requirements.md",
+  "notice": "Generated snapshot of candidate research, not local requirements. R/F/D labels are original research classifications; verify applicability and evidence. Detailed verified notes cover a subset only. Do not use row count as denominator.",
+  "sources": {
+    "DD1": {
+      "scope": "DoorDash partner certification, menu/availability/order",
+      "title": "Integration requirements",
+      "url": "https://developer.doordash.com/en-US/docs/marketplace/overview/getting_started/integration_requirements_new/"
+    },
+    "DD2": {
+      "scope": "DoorDash cart validation; role-dependent obligations",
+      "title": "Order Cart Validation",
+      "url": "https://developer.doordash.com/en-US/docs/marketplace/how_to/order_cart_validation/"
+    },
+    "DD3": {
+      "scope": "DoorDash menu push/pull",
+      "title": "Menu integration",
+      "url": "https://developer.doordash.com/en-US/docs/marketplace/how_to/menu_integration/"
+    },
+    "DD4": {
+      "scope": "DoorDash rejection taxonomy",
+      "title": "Detailed error spec",
+      "url": "https://developer.doordash.com/en-US/docs/marketplace/how_to/detailed_error_spec/"
+    },
+    "DD5": {
+      "scope": "DoorDash channel-specific menus",
+      "title": "Channel-based menus",
+      "url": "https://developer.doordash.com/en-US/docs/marketplace/how_to/support_channel_based_menus/"
+    },
+    "DD6": {
+      "scope": "DoorDash partner tiers; OCV rollout",
+      "title": "Partner program",
+      "url": "https://developer.doordash.com/en-US/docs/marketplace/overview/preferred_integrations/"
+    },
+    "UE1": {
+      "scope": "Uber Eats partner requirements and quality targets",
+      "title": "Quality and performance",
+      "url": "https://developer.uber.com/docs/eats/quality-and-performance"
+    },
+    "UE2": {
+      "scope": "Uber Eats order flow",
+      "title": "Order integration",
+      "url": "https://developer.uber.com/docs/eats/guides/order-integration"
+    },
+    "UE3": {
+      "scope": "Uber Eats menu semantics",
+      "title": "Menu integration",
+      "url": "https://developer.uber.com/docs/eats/guides/menu-integration"
+    },
+    "UE4": {
+      "scope": "Uber Eats menu schema and constraints",
+      "title": "Upload menu",
+      "url": "https://developer.uber.com/docs/eats/references/api/v2/put-eats-stores-storeid-menu"
+    },
+    "UE5": {
+      "scope": "Uber Eats nested modifiers and menu fixtures",
+      "title": "Example menus",
+      "url": "https://developer.uber.com/docs/eats/references/api/v2/example-menu-payloads"
+    },
+    "UE6": {
+      "scope": "Uber Eats order changes/substitution",
+      "title": "Patch cart",
+      "url": "https://developer.uber.com/docs/eats/references/api/v2/patch-eats-orders-orderid-cart"
+    },
+    "UE7": {
+      "scope": "Uber Eats order payload",
+      "title": "Get order",
+      "url": "https://developer.uber.com/docs/eats/references/api/v2/get-eats-order-orderid"
+    },
+    "UE8": {
+      "scope": "Uber Eats event delivery",
+      "title": "Webhooks",
+      "url": "https://developer.uber.com/docs/eats/guides/webhooks"
+    },
+    "T1": {
+      "scope": "Toast ordering integration checklist",
+      "title": "Online ordering integration",
+      "url": "https://doc.toasttab.com/doc/cookbook/apiIntegrationChecklistOrdering.html"
+    },
+    "T2": {
+      "scope": "Toast menu-derived order validation (V2 guide; check V3 for new ordering integrations)",
+      "title": "Construct valid orders",
+      "url": "https://doc.toasttab.com/doc/devguide/apiUsingMenusApiDataToSubmitProperlyFormedOrders_V2.html"
+    },
+    "T3": {
+      "scope": "Toast item and category association",
+      "title": "First order",
+      "url": "https://doc.toasttab.com/doc/devguide/apiOrdersFirstOrder.html"
+    },
+    "T4": {
+      "scope": "Toast draft/cart lifecycle",
+      "title": "Creating orders",
+      "url": "https://doc.toasttab.com/doc/devguide/apiCreatingOrders.html"
+    },
+    "T5": {
+      "scope": "Toast selection identity and additions",
+      "title": "Adding items to a check",
+      "url": "https://doc.toasttab.com/doc/devguide/apiAddingItemsToACheck.html"
+    },
+    "T6": {
+      "scope": "Toast multistore identifiers",
+      "title": "Multi-location IDs",
+      "url": "https://doc.toasttab.com/doc/devguide/apiUsingMultiLocationIdsInOrders.html"
+    },
+    "W1": {
+      "scope": "Wolt full menu and item/option updates",
+      "title": "Restaurant menu guide",
+      "url": "https://developer.wolt.com/docs/menuguide"
+    },
+    "W2": {
+      "scope": "Wolt restaurant order flows",
+      "title": "Restaurant order guide",
+      "url": "https://developer.wolt.com/docs/orderrestaurantguide"
+    },
+    "W3": {
+      "scope": "Wolt restaurant integration scope",
+      "title": "Getting started",
+      "url": "https://developer.wolt.com/docs/getting-started/restaurant"
+    },
+    "W4": {
+      "scope": "Wolt order operations",
+      "title": "Order API",
+      "url": "https://developer.wolt.com/docs/api/order"
+    },
+    "W5": {
+      "scope": "Wolt quality target",
+      "title": "Performance standards",
+      "url": "https://developer.wolt.com/docs/performancestandards"
+    },
+    "W6": {
+      "scope": "Wolt certification test-case index",
+      "title": "Test cases",
+      "url": "https://developer.wolt.com/docs/testcases"
+    },
+    "S1": {
+      "scope": "Square catalog identity and pricing rules",
+      "title": "Design a catalog",
+      "url": "https://developer.squareup.com/docs/catalog-api/design-a-catalog"
+    },
+    "S2": {
+      "scope": "Square catalog historical versions",
+      "title": "Retrieve catalog objects",
+      "url": "https://developer.squareup.com/docs/catalog-api/retrieve-catalog-objects"
+    },
+    "S3": {
+      "scope": "Square order creation and quantities",
+      "title": "Create orders",
+      "url": "https://developer.squareup.com/docs/orders-api/create-orders"
+    },
+    "S4": {
+      "scope": "Square update/version/idempotency semantics",
+      "title": "Update orders",
+      "url": "https://developer.squareup.com/docs/orders-api/manage-orders/update-orders"
+    },
+    "S5": {
+      "scope": "Square adjustments and order structure",
+      "title": "Order price adjustments",
+      "url": "https://developer.squareup.com/docs/orders-api/price-adjustments"
+    },
+    "S6": {
+      "scope": "Square discount calculation order",
+      "title": "Order discounts",
+      "url": "https://developer.squareup.com/docs/orders-api/discounts"
+    },
+    "S7": {
+      "scope": "Square tax scope",
+      "title": "Order taxes",
+      "url": "https://developer.squareup.com/docs/orders-api/taxes"
+    },
+    "S8": {
+      "scope": "Square fulfillment and inventory",
+      "title": "Orders API",
+      "url": "https://developer.squareup.com/docs/orders-api/what-it-does"
+    },
+    "SH1": {
+      "scope": "Shopify cart operations and price context",
+      "title": "Manage a cart",
+      "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/cart/manage"
+    },
+    "SH2": {
+      "scope": "Shopify server-side validation",
+      "title": "Checkout validation",
+      "url": "https://shopify.dev/docs/apps/build/checkout/cart-checkout-validation"
+    },
+    "SH3": {
+      "scope": "Shopify structured warning semantics",
+      "title": "CartWarning",
+      "url": "https://shopify.dev/docs/api/storefront/latest/objects/cartwarning"
+    },
+    "SH4": {
+      "scope": "Shopify cart line updates",
+      "title": "cartLinesUpdate, 2026-07",
+      "url": "https://shopify.dev/docs/api/storefront/2026-07/mutations/cartLinesUpdate"
+    },
+    "SH5": {
+      "scope": "Shopify bundle/line transforms",
+      "title": "Cart transform",
+      "url": "https://shopify.dev/docs/api/functions/latest/cart-transform"
+    },
+    "SH6": {
+      "scope": "Shopify estimated total fields",
+      "title": "CartCost, 2026-07",
+      "url": "https://shopify.dev/docs/api/storefront/2026-07/objects/CartCost"
+    },
+    "G1": {
+      "scope": "Grab official SDK, API surface only",
+      "title": "GrabFood Java SDK",
+      "url": "https://github.com/grab/grabfood-api-sdk-java"
+    },
+    "O1": {
+      "scope": "Olo official integration capability overview, not full contract",
+      "title": "OloCloud",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/115005674526-What-is-OloCloud"
+    },
+    "FT1": {
+      "scope": "Toast wait-time calculation",
+      "title": "Calculating order wait time",
+      "url": "https://doc.toasttab.com/doc/devguide/calculatingOrderWaitTime.html"
+    },
+    "FT2": {
+      "scope": "Toast schedule, exceptions and cutoff modes",
+      "title": "Online ordering schedules",
+      "url": "https://doc.toasttab.com/doc/devguide/apiGettingOnlineOrderingSchedules.html"
+    },
+    "FT3": {
+      "scope": "Toast scheduled order timestamps",
+      "title": "Scheduling future orders",
+      "url": "https://doc.toasttab.com/doc/devguide/orders_api_future_orders.html"
+    },
+    "FT4": {
+      "scope": "Deliverect independent scheduling options",
+      "title": "Ordering slots",
+      "url": "https://help.deliverect.com/en/articles/16596543-online-ordering-adjust-ordering-slots"
+    },
+    "FT5": {
+      "scope": "Flipdish pre-order rules",
+      "title": "Configure pre-ordering",
+      "url": "https://help.flipdish.com/en/articles/9585385-configure-pre-ordering"
+    },
+    "FT6": {
+      "scope": "Olo lead time and capacity strategies",
+      "title": "Lead time vs throttling",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/360059275831-Lead-Time-Strategies-vs-Order-Throttling-Strategies"
+    },
+    "FT7": {
+      "scope": "Olo category/quantity make time",
+      "title": "Estimated make time",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/115001590006-Estimated-Make-Time"
+    },
+    "FT8": {
+      "scope": "Olo slot-based capacity",
+      "title": "Make time minutes per period",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/360039749451-Make-Time-Minutes-Per-Period-Throttling-Strategy"
+    },
+    "FT9": {
+      "scope": "Olo rolling capacity",
+      "title": "Orders-in-progress limits",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/13294124769179-Orders-in-Progress-Limits-Throttling-Strategy"
+    },
+    "FT10": {
+      "scope": "Olo temporary lead-time extension",
+      "title": "Lead time extension",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/360054839092-Lead-Time-Extension-Tool"
+    },
+    "FT11": {
+      "scope": "Wix current slot endpoint",
+      "title": "Calculate slots for date",
+      "url": "https://dev.wix.com/docs/api-reference/business-solutions/restaurants/online-orders/operations/calculate-available-time-slots-for-date"
+    },
+    "FT12": {
+      "scope": "Wix current first slot per menu endpoint",
+      "title": "Calculate first slots per menu",
+      "url": "https://dev.wix.com/docs/api-reference/business-solutions/restaurants/online-orders/operations/calculate-first-available-time-slots-per-menu"
+    },
+    "FT13": {
+      "scope": "Uber Eats scheduled menu availability",
+      "title": "Scheduled orders",
+      "url": "https://help.uber.com/merchants-and-restaurants/article/what-are-scheduled-orders?nodeId=e8995860-3492-4ab4-95a1-38879ac71449"
+    },
+    "FT14": {
+      "scope": "DoorDash scheduled order dispatch",
+      "title": "Orders FAQ",
+      "url": "https://developer.doordash.com/en-US/docs/marketplace/faq/order/"
+    },
+    "FT15": {
+      "scope": "Olo count-based slot capacity",
+      "title": "Orders per window",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/360039750371-Orders-Per-Window-Throttling-Strategy"
+    },
+    "FT16": {
+      "scope": "Uber Direct pickup and delivery windows",
+      "title": "Delivery windows",
+      "url": "https://developer.uber.com/docs/deliveries/guides/delivery-window"
+    },
+    "OT1": {
+      "scope": "Olo throttling strategy overview",
+      "title": "Official documentation",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/115002752386-Order-Throttling-Strategies-Overview"
+    },
+    "OT2": {
+      "scope": "Olo ASAP overflow feature",
+      "title": "Official documentation",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/360051887552-ASAP-Order-Throttling"
+    },
+    "OT3": {
+      "scope": "Deliverect dynamic, scheduled and order-level throttling",
+      "title": "Official documentation",
+      "url": "https://help.deliverect.com/en/articles/14622721-configure-order-throttling"
+    },
+    "OT4": {
+      "scope": "Toast fire-time semantics",
+      "title": "Official documentation",
+      "url": "https://doc.toasttab.com/doc/platformguide/adminFiringToastOnlineOrders.html"
+    },
+    "OT5": {
+      "scope": "Toast quote time strategies",
+      "title": "Official documentation",
+      "url": "https://doc.toasttab.com/doc/platformguide/adminQuoteTimeStrategyOverview.html"
+    },
+    "OT6": {
+      "scope": "Toast preparation and delay data definitions",
+      "title": "Official documentation",
+      "url": "https://doc.toasttab.com/openapi/restaurants/tag/Data-definitions/schema/PrepTimes/"
+    },
+    "OT7": {
+      "scope": "Toast order timestamp semantics",
+      "title": "Official documentation",
+      "url": "https://doc.toasttab.com/doc/devguide/apiOrdersOrderObjectSummary.html"
+    },
+    "OT8": {
+      "scope": "Uber Direct quote and total duration semantics",
+      "title": "Official documentation",
+      "url": "https://developer.uber.com/docs/deliveries/get-started"
+    },
+    "OT9": {
+      "scope": "Uber Direct time-specific delivery estimates",
+      "title": "Official documentation",
+      "url": "https://developer.uber.com/docs/deliveries/direct/api/v1/post-eats-deliveries-estimates"
+    },
+    "OT10": {
+      "scope": "Olo dine-in throttling exception",
+      "title": "Official documentation",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/360050334652-How-to-Enable-Dine-In"
+    },
+    "OT11": {
+      "scope": "Toast preparation override in order price request",
+      "title": "Official documentation",
+      "url": "https://doc.toasttab.com/openapi/orders/operation/pricesPost/"
+    },
+    "OT12": {
+      "scope": "Deliverect manual busy mode",
+      "title": "Official documentation",
+      "url": "https://help.deliverect.com/en/articles/7978972-use-busy-mode-to-temporarily-delay-orders-or-close-a-location"
+    }
+  },
+  "candidates": [
+    {
+      "id": "M009",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Category membership required for customer visibility",
+      "evidence": "R W1",
+      "source_ids": [
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M010",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Item belongs to the requested group when submitted",
+      "evidence": "R T3",
+      "source_ids": [
+        "T3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M011",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Map store-specific and multi-location identities",
+      "evidence": "F T6, UE3",
+      "source_ids": [
+        "T6",
+        "UE3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M012",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Unique stable IDs for items and options; collision handling",
+      "evidence": "F W1; D collision",
+      "source_ids": [
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M013",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Resolve variant and its catalog references",
+      "evidence": "F S1, S3",
+      "source_ids": [
+        "S1",
+        "S3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M014",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Historical catalog version resolves original item data",
+      "evidence": "F S2",
+      "source_ids": [
+        "S2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M015",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Regular opening schedule",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M016",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Exceptional/holiday schedule overrides regular schedule",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M018",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Restricted-product flag propagated",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "M019",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Nutritional information and dietary labels",
+      "evidence": "F DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P2"
+    },
+    {
+      "id": "M020",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Separate pickup and delivery price",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M021",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Channel-specific menu selection when supported",
+      "evidence": "F DD5, UE4",
+      "source_ids": [
+        "DD5",
+        "UE4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M022",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Temporary item availability change, distinct from permanent deletion",
+      "evidence": "R DD1, W1",
+      "source_ids": [
+        "DD1",
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M023",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Temporary option availability change",
+      "evidence": "R DD1, W1",
+      "source_ids": [
+        "DD1",
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M024",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Temporarily disable and restore ordering at a store",
+      "evidence": "R DD1, UE1",
+      "source_ids": [
+        "DD1",
+        "UE1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M026",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Stock check at submission, not merely at menu load",
+      "evidence": "R T1",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M029",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Shared option group referenced by several items",
+      "evidence": "F W1",
+      "source_ids": [
+        "W1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "M030",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Invalid or cyclic hierarchy cannot hang traversal",
+      "evidence": "F T1; D test",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M031",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Menu minimum modifier selections",
+      "evidence": "R T2, UE4",
+      "source_ids": [
+        "T2",
+        "UE4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M032",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Menu maximum modifier selections",
+      "evidence": "R T2, UE4",
+      "source_ids": [
+        "T2",
+        "UE4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M033",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Required modifier group cannot be omitted",
+      "evidence": "R T2",
+      "source_ids": [
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M034",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Single-select group disallows multiple distinct selections",
+      "evidence": "R T2",
+      "source_ids": [
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M035",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Default modifier preselection and customer removal",
+      "evidence": "F T2",
+      "source_ids": [
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M036",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Nested modifiers preserve parent association and constraints",
+      "evidence": "F UE5, T1",
+      "source_ids": [
+        "UE5",
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M037",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Vendor nesting depth: test documented boundary and boundary+1",
+      "evidence": "D UE5, T1",
+      "source_ids": [
+        "UE5",
+        "T1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "M038",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Pre-modifiers such as extra/no/on-side",
+      "evidence": "F T1",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "M039",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Fixed bundle components distinguished from selectable options",
+      "evidence": "F UE3",
+      "source_ids": [
+        "UE3"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "M040",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Correctly advertise instruction support at item/order level",
+      "evidence": "R UE1",
+      "source_ids": [
+        "UE1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M041",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Menu tax category and applicable store tax area",
+      "evidence": "R UE1",
+      "source_ids": [
+        "UE1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M042",
+      "section": "Menu and catalog — business semantics",
+      "scope": "core",
+      "target": "Preserve visibility and price rules per store/channel",
+      "evidence": "D W1, DD5",
+      "source_ids": [
+        "W1",
+        "DD5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C001",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Create/read cart with variant, quantity and attributes",
+      "evidence": "F SH1, T4",
+      "source_ids": [
+        "SH1",
+        "T4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C002",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Add/update/remove distinct line items",
+      "evidence": "F SH1, SH4, S4",
+      "source_ids": [
+        "SH1",
+        "SH4",
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C003",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Stable line identity for repeated product variants",
+      "evidence": "F UE7, SH4; D collision",
+      "source_ids": [
+        "UE7",
+        "SH4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C004",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Guest and authenticated cart identity/preference handling",
+      "evidence": "F SH1",
+      "source_ids": [
+        "SH1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "C005",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Cart identifier including required secret; reject unauthorized access",
+      "evidence": "R SH1; D negative",
+      "source_ids": [
+        "SH1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C006",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Server-side checkout rules cannot be bypassed via direct API",
+      "evidence": "R SH2",
+      "source_ids": [
+        "SH2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C007",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Item availability against authoritative menu at checkout",
+      "evidence": "R DD2, T1",
+      "source_ids": [
+        "DD2",
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C008",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Store acceptance/availability at checkout",
+      "evidence": "R DD2 (direct POS)",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C009",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Identify invalid cart lines in error payload",
+      "evidence": "R DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C010",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "POS validation beyond middleware cache when applicable",
+      "evidence": "F DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C011",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Every integrated order traverses OCV once OCV is implemented",
+      "evidence": "R DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C012",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Price mismatch validation if POS would reject",
+      "evidence": "F DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C013",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Modifier mismatch validation if POS would reject",
+      "evidence": "F DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C014",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Validation timeout and POS unavailability",
+      "evidence": "F DD2, DD4",
+      "source_ids": [
+        "DD2",
+        "DD4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C015",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Temporary closure, capacity throttling, ordering disabled",
+      "evidence": "F DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C016",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Invalid delivery address or unavailable fulfillment slot",
+      "evidence": "F DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C017",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Expired validation / stale selected fulfillment time",
+      "evidence": "F DD2; D expiration boundary",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C018",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Quantity constraints: zero, negative, min/max and integer/fractional policy",
+      "evidence": "D UE4, S3",
+      "source_ids": [
+        "UE4",
+        "S3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C019",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Wrong item, category, modifier group or option relationship",
+      "evidence": "D T3, UE6",
+      "source_ids": [
+        "T3",
+        "UE6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C020",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Validate nested constraints recursively per selected parent",
+      "evidence": "D UE5, T2",
+      "source_ids": [
+        "UE5",
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C021",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Same product with different modifiers or notes: preserve distinct configurations",
+      "evidence": "D UE7, T1",
+      "source_ids": [
+        "UE7",
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C022",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Default option removal is not silently reverted",
+      "evidence": "D T2",
+      "source_ids": [
+        "T2"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "C023",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Update cart item after menu availability changes",
+      "evidence": "D DD2, T1",
+      "source_ids": [
+        "DD2",
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C024",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Cart price may be estimated; final price can differ",
+      "evidence": "F SH1, SH6",
+      "source_ids": [
+        "SH1",
+        "SH6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C025",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Country/customer price context and delivery address alignment",
+      "evidence": "F SH1",
+      "source_ids": [
+        "SH1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "C026",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Base/size/menu-specific pricing",
+      "evidence": "F T1",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C027",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Time-dependent pricing and boundary transitions",
+      "evidence": "F T1; D boundaries",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "C028",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Modifier sequence pricing and size-dependent pricing",
+      "evidence": "F T1",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "C029",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Open-priced item requires supplied price in supported flow",
+      "evidence": "R T2",
+      "source_ids": [
+        "T2"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "C030",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Non-discountable item excluded from discount",
+      "evidence": "R T2",
+      "source_ids": [
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C031",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Item-level and order-level adjustment scope",
+      "evidence": "F S5, S7",
+      "source_ids": [
+        "S5",
+        "S7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C032",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Fixed/percentage discount interaction and application sequence",
+      "evidence": "F S6; D combination",
+      "source_ids": [
+        "S6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C033",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Tax scope and taxable fee inclusion per local policy",
+      "evidence": "F S5, S7",
+      "source_ids": [
+        "S5",
+        "S7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C034",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Fees and service charges included in totals",
+      "evidence": "F S5, T1",
+      "source_ids": [
+        "S5",
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C035",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Multiple promotion funding/stacking metadata and totals",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C036",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Invalid, expired or ineligible promotions; quantity/spend thresholds",
+      "evidence": "F SH3",
+      "source_ids": [
+        "SH3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C037",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Customer and global promotion usage limits",
+      "evidence": "F SH3",
+      "source_ids": [
+        "SH3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C038",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Product unavailable in buyer location or insufficient stock",
+      "evidence": "F SH3",
+      "source_ids": [
+        "SH3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C039",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Nonblocking warnings distinct from blocking validation failures",
+      "evidence": "F SH3",
+      "source_ids": [
+        "SH3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C040",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Warnings contain target identity for corrective action",
+      "evidence": "F SH3",
+      "source_ids": [
+        "SH3"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "C041",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Bundle expansion/merge preserves intended pricing and components",
+      "evidence": "F SH5; D invariant",
+      "source_ids": [
+        "SH5"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "C042",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Server recomputes or protects authoritative totals from client tampering",
+      "evidence": "D SH2, S4",
+      "source_ids": [
+        "SH2",
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C043",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Item/order notes, allergens and disposable packaging selections",
+      "evidence": "F UE1, T1",
+      "source_ids": [
+        "UE1",
+        "T1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "C044",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Cross-store/channel switch revalidates existing selections",
+      "evidence": "D DD5, DD2",
+      "source_ids": [
+        "DD5",
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C045",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Empty cart cannot create a normal order unless explicitly allowed",
+      "evidence": "D T4",
+      "source_ids": [
+        "T4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C046",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Price/discount/tax rounding and allocation residuals",
+      "evidence": "D S5, S6, S7",
+      "source_ids": [
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C047",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Mutation warnings and resulting cart state are inspected, not only HTTP status",
+      "evidence": "D SH3, SH4",
+      "source_ids": [
+        "SH3",
+        "SH4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C048",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Parallel mutations and checkout against a changing cart",
+      "evidence": "D SH4, S4",
+      "source_ids": [
+        "SH4",
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C049",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Cart-level validation against fresh stock, not stale snapshot only",
+      "evidence": "D DD2, W1",
+      "source_ids": [
+        "DD2",
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "C050",
+      "section": "Cart and checkout",
+      "scope": "core",
+      "target": "Checkout URL refers to intended cart and buyer context",
+      "evidence": "F SH1; D isolation",
+      "source_ids": [
+        "SH1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O001",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Submit order from draft cart, retrieve resulting order",
+      "evidence": "F T4, S3",
+      "source_ids": [
+        "T4",
+        "S3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O002",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Receive and confirm order end-to-end",
+      "evidence": "R DD1, UE2",
+      "source_ids": [
+        "DD1",
+        "UE2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O003",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Explicitly reject incoming order with structured reason",
+      "evidence": "R DD1, UE1",
+      "source_ids": [
+        "DD1",
+        "UE1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O004",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Acknowledge webhook receipt independently of business acceptance",
+      "evidence": "R UE2",
+      "source_ids": [
+        "UE2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O005",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Handle order failure events",
+      "evidence": "R UE1",
+      "source_ids": [
+        "UE1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O006",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "External cancellation updates merchant order",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O007",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Merchant cancellation updates external order",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O008",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Readiness signal is delivered downstream",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O009",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Order source/channel survives downstream propagation",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O010",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Merchant tip value preserved",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O011",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Item and order special instructions relayed or rejection if unsupported",
+      "evidence": "R UE1",
+      "source_ids": [
+        "UE1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O012",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Separate pickup, instant delivery, merchant delivery flows",
+      "evidence": "F W2",
+      "source_ids": [
+        "W2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O013",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Scheduled order confirmation differs from production acceptance",
+      "evidence": "R W2",
+      "source_ids": [
+        "W2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O014",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Pickup completion tracked for takeaway",
+      "evidence": "R W3",
+      "source_ids": [
+        "W3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O015",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Rejection only in allowed pre-acceptance state",
+      "evidence": "R W3",
+      "source_ids": [
+        "W3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O016",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Courier and delivery status operations according to fulfillment type",
+      "evidence": "F W4",
+      "source_ids": [
+        "W4"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O017",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Different delivery modes enforce their required fields",
+      "evidence": "R T1",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O018",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Dine-in table identification",
+      "evidence": "R T1",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O019",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Curbside transport details",
+      "evidence": "R T1",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O020",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Fulfillment scheduling uses store policy/horizon",
+      "evidence": "F T1, W2",
+      "source_ids": [
+        "T1",
+        "W2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O021",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Future-order promised/opened timestamps meet vendor contract",
+      "evidence": "R T1",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O022",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Daylight-saving, time zone and midnight scheduling",
+      "evidence": "F T1; D boundary",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O023",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "POS accepting a request is not proof of restaurant open status",
+      "evidence": "R T1",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O024",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Explicit merchant preparation time update",
+      "evidence": "R UE1",
+      "source_ids": [
+        "UE1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O025",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Cancellation/failure reason differentiates unavailable item, mismatch and outage",
+      "evidence": "F DD4",
+      "source_ids": [
+        "DD4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O026",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Substitution item exists and is available",
+      "evidence": "R UE6",
+      "source_ids": [
+        "UE6"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O027",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Substitute quantity and instance ID valid",
+      "evidence": "R UE6",
+      "source_ids": [
+        "UE6"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O028",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Substitute aggregate price respects permitted ceiling",
+      "evidence": "R UE6 (vendor-specific)",
+      "source_ids": [
+        "UE6"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O029",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Substitute obeys buyer preferences",
+      "evidence": "R UE6",
+      "source_ids": [
+        "UE6"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O030",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Replacement modifiers valid for replacement item",
+      "evidence": "R UE6",
+      "source_ids": [
+        "UE6"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O031",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Partial availability reduces quantity through supported flow",
+      "evidence": "F UE6",
+      "source_ids": [
+        "UE6"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O032",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Repeated modifications only while allowed in lifecycle",
+      "evidence": "F UE6; D late mutation",
+      "source_ids": [
+        "UE6"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O033",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Modifier-only edit preserves rest of item during replacement",
+      "evidence": "R UE6",
+      "source_ids": [
+        "UE6"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O034",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Order-level version prevents overwriting concurrent updates",
+      "evidence": "R S4",
+      "source_ids": [
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O035",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "New mutation uses new idempotency key",
+      "evidence": "R S4",
+      "source_ids": [
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O036",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Retried same logical creation does not create duplicate business order",
+      "evidence": "D S3, S4",
+      "source_ids": [
+        "S3",
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O037",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Sparse updates preserve fields not requested for modification",
+      "evidence": "R S4",
+      "source_ids": [
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O038",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Explicit clear/remove differs from omission",
+      "evidence": "R S4",
+      "source_ids": [
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O039",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Calculated/read-only fields cannot be overridden",
+      "evidence": "R S4",
+      "source_ids": [
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O040",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Successful HTTP response may not mean effective state change",
+      "evidence": "R S4",
+      "source_ids": [
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O041",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Reject duplicate selection external IDs where required",
+      "evidence": "R T5",
+      "source_ids": [
+        "T5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O042",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Add items to existing check where supported",
+      "evidence": "F T5",
+      "source_ids": [
+        "T5"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O043",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Inventory side effect at documented completion stage",
+      "evidence": "F S8",
+      "source_ids": [
+        "S8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O044",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Retrieve order using correct store and catalog version",
+      "evidence": "F S2, S8; D isolation",
+      "source_ids": [
+        "S2",
+        "S8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O045",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Order snapshot stable after later catalog changes where contract requires",
+      "evidence": "D S2",
+      "source_ids": [
+        "S2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O046",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Verify complete order data: nested selections, prices, notes and quantities",
+      "evidence": "D UE7, S3",
+      "source_ids": [
+        "UE7",
+        "S3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O047",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Unknown response properties and JSON field order tolerated",
+      "evidence": "R UE1",
+      "source_ids": [
+        "UE1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O048",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Order acceptance deadline and automatic rejection",
+      "evidence": "R W5",
+      "source_ids": [
+        "W5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O049",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Measure injection success against vendor's applicable target",
+      "evidence": "R UE1",
+      "source_ids": [
+        "UE1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "O050",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Invalid order must not leave partially created downstream state",
+      "evidence": "D DD4, UE2",
+      "source_ids": [
+        "DD4",
+        "UE2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O051",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Self-delivery and courier delivery do not use the wrong state flow",
+      "evidence": "D W2, W4",
+      "source_ids": [
+        "W2",
+        "W4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O052",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Cancellation races with acceptance/readiness/fulfillment",
+      "evidence": "D DD1, W2",
+      "source_ids": [
+        "DD1",
+        "W2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O053",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Retry after ambiguous timeout resolves original outcome",
+      "evidence": "D S4, UE2",
+      "source_ids": [
+        "S4",
+        "UE2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O054",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Prevent invalid transitions and repeated terminal-state effects",
+      "evidence": "D W2, S4",
+      "source_ids": [
+        "W2",
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "O055",
+      "section": "Orders and fulfillment",
+      "scope": "core",
+      "target": "Check order edits and removal against actual state, not only acknowledgement",
+      "evidence": "D S4, UE6",
+      "source_ids": [
+        "S4",
+        "UE6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X010",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Store or tenant scope enforced in menu/cart/order lookup and update",
+      "evidence": "D UE3, T6, SH1",
+      "source_ids": [
+        "UE3",
+        "T6",
+        "SH1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X011",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Lost order webhook recovered through documented reconciliation path",
+      "evidence": "D UE8, W4",
+      "source_ids": [
+        "UE8",
+        "W4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X012",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Duplicate order event does not create duplicate order or kitchen ticket",
+      "evidence": "D UE2, S4",
+      "source_ids": [
+        "UE2",
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X013",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Out-of-order order events cannot regress terminal state",
+      "evidence": "D W2, UE8",
+      "source_ids": [
+        "W2",
+        "UE8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X014",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Consumer failure after commit but before acknowledgement",
+      "evidence": "D UE8, S4",
+      "source_ids": [
+        "UE8",
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X015",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Order persistence failure after downstream acceptance; reconcile ambiguity",
+      "evidence": "D UE2, S4",
+      "source_ids": [
+        "UE2",
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X016",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Retry policy distinguishes transient from permanent business rejection",
+      "evidence": "D DD4, UE2",
+      "source_ids": [
+        "DD4",
+        "UE2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X017",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Retry exhaustion observable and recoverable by defined process",
+      "evidence": "D DD4, UE8",
+      "source_ids": [
+        "DD4",
+        "UE8"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "X018",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Last-stock item contested by concurrent customers",
+      "evidence": "D DD2, T1",
+      "source_ids": [
+        "DD2",
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X019",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Checkout vs price/stock/revision/slot change; enforce documented snapshot or revalidation policy",
+      "evidence": "D DD2, SH1, S2",
+      "source_ids": [
+        "DD2",
+        "SH1",
+        "S2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X020",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Concurrent coupon limit consumption respects permitted count",
+      "evidence": "D SH3",
+      "source_ids": [
+        "SH3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X021",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Invalid nested structures and large/deep payloads fail safely",
+      "evidence": "D T1, UE5",
+      "source_ids": [
+        "T1",
+        "UE5"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "X022",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Correlation across menu publication, cart validation and order injection",
+      "evidence": "D DD1, DD2",
+      "source_ids": [
+        "DD1",
+        "DD2"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "X024",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "Replaying an event with same ID but changed content follows defined conflict policy",
+      "evidence": "D S4, UE8",
+      "source_ids": [
+        "S4",
+        "UE8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X025",
+      "section": "Cross-service risks (derived, not vendor requirements)",
+      "scope": "core",
+      "target": "API evolution preserves old consumers or versioned compatibility",
+      "evidence": "D UE1",
+      "source_ids": [
+        "UE1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "OC001",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Required group present; min-1, min, max, max+1 choices per parent",
+      "evidence": "R T2",
+      "source_ids": [
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC002",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Single-select group: zero/one/two distinct choices according to required mode",
+      "evidence": "R T2",
+      "source_ids": [
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC003",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Repeatable option quantity vs distinct option count: verify contract independently",
+      "evidence": "D T2 UE5",
+      "source_ids": [
+        "T2",
+        "UE5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC004",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Parent quantity >1: modifier count per unit versus total line count",
+      "evidence": "D T2 UE5",
+      "source_ids": [
+        "T2",
+        "UE5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC005",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Same modifier reused under distinct groups: validate by full path",
+      "evidence": "D T2 UE5",
+      "source_ids": [
+        "T2",
+        "UE5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC006",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Child modifier without selected parent; wrong ancestor; missing nested required group",
+      "evidence": "D T2 UE5",
+      "source_ids": [
+        "T2",
+        "UE5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC007",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Nested constraints apply independently to each selected parent instance",
+      "evidence": "D T2 UE5",
+      "source_ids": [
+        "T2",
+        "UE5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC008",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Default included initially and explicitly removable when allowed",
+      "evidence": "F T2",
+      "source_ids": [
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC009",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Removing default may violate minimum; validate final selection rather than initial defaults",
+      "evidence": "D T2",
+      "source_ids": [
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC010",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Change size or variant: revalidate retained modifiers; no silent invalid option",
+      "evidence": "D T2 UE5",
+      "source_ids": [
+        "T2",
+        "UE5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC011",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Combo required component missing, excess component, invalid replacement or size",
+      "evidence": "D UE3 UE5",
+      "source_ids": [
+        "UE3",
+        "UE5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC012",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Merge only equivalent lines per contract; preserve notes and modifier trees",
+      "evidence": "D UE7 T5",
+      "source_ids": [
+        "UE7",
+        "T5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC013",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Split/merge quantity conserves intended selected configuration",
+      "evidence": "D UE7 T5",
+      "source_ids": [
+        "UE7",
+        "T5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC014",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Reject foreign store/menu/group/item identity even when ID exists elsewhere",
+      "evidence": "D T3 T6",
+      "source_ids": [
+        "T3",
+        "T6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC015",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Quantity zero/negative/fractional/overflow and per-product limits",
+      "evidence": "D T2 S3",
+      "source_ids": [
+        "T2",
+        "S3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC016",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Open/size/sequence pricing and default option price rules",
+      "evidence": "F T1 T2",
+      "source_ids": [
+        "T1",
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC017",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Recalculate total on quantity/size/option replacement and deletion",
+      "evidence": "D T2 S5",
+      "source_ids": [
+        "T2",
+        "S5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC018",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Recalculate make time on quantity/category additions and removal",
+      "evidence": "D FT7",
+      "source_ids": [
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC019",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Change requested time: revalidate every existing line, not only newly added line",
+      "evidence": "D FT13 DD2",
+      "source_ids": [
+        "FT13",
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC020",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Change delivery/pickup or address: revalidate available times, prices and composition",
+      "evidence": "D DD2 FT11",
+      "source_ids": [
+        "DD2",
+        "FT11"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC021",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Hidden or sold-out item/option cannot be injected directly where contract disallows",
+      "evidence": "D T2 DD2",
+      "source_ids": [
+        "T2",
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OC022",
+      "section": "Order composition and configuration",
+      "scope": "core",
+      "target": "Invalid payload via direct API must not bypass business validation",
+      "evidence": "D SH2 DD2",
+      "source_ids": [
+        "SH2",
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT001",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Separate restaurant open hours from online order acceptance hours",
+      "evidence": "F FT2 FT1",
+      "source_ids": [
+        "FT2",
+        "FT1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT002",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Separate pickup, delivery and other configured service schedules",
+      "evidence": "F FT2 FT4",
+      "source_ids": [
+        "FT2",
+        "FT4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT003",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Weekly schedule with per-date overrides",
+      "evidence": "F FT2",
+      "source_ids": [
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT004",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Fully closed day; empty schedule; unconfigured vs explicitly closed",
+      "evidence": "D FT2",
+      "source_ids": [
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT005",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Special closure/holiday overrides ordinary opening",
+      "evidence": "D FT2",
+      "source_ids": [
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT006",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Special extended opening; precedence when multiple overrides overlap",
+      "evidence": "D FT2",
+      "source_ids": [
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT007",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Multiple daily service windows; reject or skip lunch break",
+      "evidence": "D FT2",
+      "source_ids": [
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT008",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Overnight interval 18:00–02:00 belongs to correct local date",
+      "evidence": "D FT1 FT2",
+      "source_ids": [
+        "FT1",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT009",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Adjacent/overlapping windows: no duplicate time slots; gaps preserved",
+      "evidence": "D FT1 FT2",
+      "source_ids": [
+        "FT1",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT010",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Opening and closing boundaries at one clock tick before, equal and after",
+      "evidence": "D FT2",
+      "source_ids": [
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT011",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Store-local time zone used rather than client or server time zone",
+      "evidence": "D FT2",
+      "source_ids": [
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT012",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "DST skipped hour: no nonexistent instants; repeated hour disambiguated",
+      "evidence": "D FT2",
+      "source_ids": [
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT013",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Month/year rollover, leap day and weekday after midnight",
+      "evidence": "D FT2",
+      "source_ids": [
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT014",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Accept-until-close vs preparation-time cutoff configuration",
+      "evidence": "F FT2",
+      "source_ids": [
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT015",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Evaluate last order cutoff boundary separately from fulfillment closing",
+      "evidence": "D FT2",
+      "source_ids": [
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT016",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "ASAP, same-day and advance-order settings evaluated independently",
+      "evidence": "F FT4 FT5",
+      "source_ids": [
+        "FT4",
+        "FT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT017",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Outside-hours preordering enabled vs disabled; do not equate closed with unavailable",
+      "evidence": "F FT5",
+      "source_ids": [
+        "FT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT018",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Require explicit scheduled slot when configured",
+      "evidence": "F FT5",
+      "source_ids": [
+        "FT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT019",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Same-day cutoff may move earliest date to tomorrow",
+      "evidence": "F FT5",
+      "source_ids": [
+        "FT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT020",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Tomorrow closed after cutoff: search next eligible day within horizon",
+      "evidence": "D FT4 FT5",
+      "source_ids": [
+        "FT4",
+        "FT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT021",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Location-specific setting overrides default; isolate other locations",
+      "evidence": "F FT4 FT5",
+      "source_ids": [
+        "FT4",
+        "FT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT022",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "Paused or exceptional unavailable period overrides base availability",
+      "evidence": "D FT2 FT4",
+      "source_ids": [
+        "FT2",
+        "FT4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "FT023",
+      "section": "Calendar, service hours and ordering policy",
+      "scope": "core",
+      "target": "All fulfillment options unavailable: explicit empty result",
+      "evidence": "D FT2 FT4",
+      "source_ids": [
+        "FT2",
+        "FT4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT001",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Toast ASAP when promised time omitted; scheduled request when present",
+      "evidence": "R FT3",
+      "source_ids": [
+        "FT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT002",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Mode-specific quote plus active delay",
+      "evidence": "F FT1",
+      "source_ids": [
+        "FT1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT003",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Where allowed, before-open wait includes time until applicable service starts",
+      "evidence": "R FT1",
+      "source_ids": [
+        "FT1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT004",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "ASAP when closed: explicit reject vs next-opening quote policy",
+      "evidence": "D FT1 FT5",
+      "source_ids": [
+        "FT1",
+        "FT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT005",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "ASAP just before close when preparation finishes after close",
+      "evidence": "D FT1 FT2",
+      "source_ids": [
+        "FT1",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT006",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Exact cutoff boundary and rounding before/after cutoff",
+      "evidence": "D FT1 FT2",
+      "source_ids": [
+        "FT1",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT007",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Preparation duration crosses a service gap: prohibit, defer or allow according to policy",
+      "evidence": "D FT1 FT2",
+      "source_ids": [
+        "FT1",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT008",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Preparation longer than entire service window; no infinite search",
+      "evidence": "D FT1 FT2",
+      "source_ids": [
+        "FT1",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT009",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Fixed quote time independent of order size",
+      "evidence": "F FT6",
+      "source_ids": [
+        "FT6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT010",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Estimated make time derived from category and quantity",
+      "evidence": "F FT7",
+      "source_ids": [
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT011",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Quantity 1, 5, 6 and large order extrapolation; equal calibration values",
+      "evidence": "D FT7",
+      "source_ids": [
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT012",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Multi-category calculation uses largest category estimate plus configured/documented uplift",
+      "evidence": "F FT7",
+      "source_ids": [
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT013",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Tie between categories, order of lines, repeated category and rounding",
+      "evidence": "D FT7",
+      "source_ids": [
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT014",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Temporary lead-time extension affects estimates while applicable",
+      "evidence": "F FT10",
+      "source_ids": [
+        "FT10"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT015",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Extension start/end boundary; extension not leaked to other stores or dates",
+      "evidence": "D FT10",
+      "source_ids": [
+        "FT10"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT016",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Delay increase/decrease between quote and submission",
+      "evidence": "D FT1 FT10",
+      "source_ids": [
+        "FT1",
+        "FT10"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT017",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Pickup-ready vs customer delivery ETA; do not double-count transit",
+      "evidence": "D FT1 FT16",
+      "source_ids": [
+        "FT1",
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT018",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "ASAP result agrees with earliest feasible option under same snapshot and policy",
+      "evidence": "D FT1 FT11",
+      "source_ids": [
+        "FT1",
+        "FT11"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT019",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "If no feasible immediate capacity: wait/alternate slot/reject as configured",
+      "evidence": "D FT1 FT9",
+      "source_ids": [
+        "FT1",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "AT020",
+      "section": "ASAP calculation and preparation",
+      "scope": "core",
+      "target": "Estimate computed from authoritative clock; reject negative or malformed duration",
+      "evidence": "D FT1",
+      "source_ids": [
+        "FT1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST001",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Slot length and selection interval can be different policy concepts",
+      "evidence": "F FT4 FT5",
+      "source_ids": [
+        "FT4",
+        "FT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST002",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Minimum advance duration excludes too-early slots",
+      "evidence": "F FT4",
+      "source_ids": [
+        "FT4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST003",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Maximum booking horizon by configured future days",
+      "evidence": "F FT4 FT2",
+      "source_ids": [
+        "FT4",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST004",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Past, now, min lead minus tick, exact min, min plus tick",
+      "evidence": "D FT4",
+      "source_ids": [
+        "FT4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST005",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Max horizon minus tick, exact boundary, plus tick; calendar vs rolling semantics",
+      "evidence": "D FT4",
+      "source_ids": [
+        "FT4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST006",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "First slot grid alignment: opening-relative vs fixed clock grid per contract",
+      "evidence": "D FT4 FT11",
+      "source_ids": [
+        "FT4",
+        "FT11"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST007",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Last partial slot and exact closing; full-window vs point eligibility",
+      "evidence": "D FT4 FT11",
+      "source_ids": [
+        "FT4",
+        "FT11"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST008",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Slot start/end semantics; overlap, duplicates and stable sort",
+      "evidence": "D FT4 FT11",
+      "source_ids": [
+        "FT4",
+        "FT11"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST009",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Wix date slot list latest-first and address-dependent delivery eligibility",
+      "evidence": "R FT11",
+      "source_ids": [
+        "FT11"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST010",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "First available slot calculated per menu where supported",
+      "evidence": "F FT12",
+      "source_ids": [
+        "FT12"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST011",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Menu eligibility at scheduled pickup time, not merely order creation time",
+      "evidence": "R FT13",
+      "source_ids": [
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST012",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Breakfast ends before lunch begins: cart of both may have no common time",
+      "evidence": "D FT13",
+      "source_ids": [
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST013",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Menu/section/item/modifier effective schedules intersect per actual local rule",
+      "evidence": "D FT13",
+      "source_ids": [
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST014",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Item available now but not at selected future time; inverse case",
+      "evidence": "D FT13 FT1",
+      "source_ids": [
+        "FT13",
+        "FT1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST015",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Item window starts/ends during preparation; fulfillment vs preparation policy",
+      "evidence": "D FT13 FT1",
+      "source_ids": [
+        "FT13",
+        "FT1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST016",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Restaurant open but menu unavailable; menu open but restaurant closed",
+      "evidence": "D FT2 FT13",
+      "source_ids": [
+        "FT2",
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST017",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Same-day later, next-day, several days ahead and outside horizon",
+      "evidence": "D FT4 FT13",
+      "source_ids": [
+        "FT4",
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST018",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "ASAP disabled but custom enabled, and inverse; both disabled",
+      "evidence": "D FT4 FT5",
+      "source_ids": [
+        "FT4",
+        "FT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST019",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "First slot equals first chronological candidate from date range under same scope",
+      "evidence": "D FT11 FT12",
+      "source_ids": [
+        "FT11",
+        "FT12"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST020",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Empty date result consistent with no available slots for that date",
+      "evidence": "D FT11 FT12",
+      "source_ids": [
+        "FT11",
+        "FT12"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST021",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Change address inside/outside delivery zone; pickup unaffected unless configured",
+      "evidence": "D FT11",
+      "source_ids": [
+        "FT11"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST022",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Pickup time vs delivery time; validate ordering of windows and feasible transit",
+      "evidence": "D FT16",
+      "source_ids": [
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST023",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Requested handoff, preparation/fire time and creation time distinct",
+      "evidence": "D FT3 FT14",
+      "source_ids": [
+        "FT3",
+        "FT14"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST024",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Toast future order uses promisedDate; openedDate matching is recommended for business date",
+      "evidence": "R FT3",
+      "source_ids": [
+        "FT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST025",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "API permits/normalizes or rejects missing, contradictory or past scheduled timestamps",
+      "evidence": "D FT3",
+      "source_ids": [
+        "FT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "ST026",
+      "section": "Custom time, scheduled slots and availability",
+      "scope": "core",
+      "target": "Order selected in window becomes invalid after schedule change; no silent substitution",
+      "evidence": "D FT4 FT13",
+      "source_ids": [
+        "FT4",
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP001",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Separate quantity-of-orders capacity from sum-of-make-time capacity",
+      "evidence": "F FT8 FT15",
+      "source_ids": [
+        "FT8",
+        "FT15"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP002",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Olo fixed 15-minute capacity bucket and per-store weekday configuration",
+      "evidence": "F FT8",
+      "source_ids": [
+        "FT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP003",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Capacity just below/equal/above threshold; crossing order policy explicitly verified",
+      "evidence": "D FT8",
+      "source_ids": [
+        "FT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP004",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Olo may admit an order that crosses threshold then close the bucket",
+      "evidence": "F FT8",
+      "source_ids": [
+        "FT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP005",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Full slot: ASAP rejection or next feasible time depending on configured strategy",
+      "evidence": "F FT8 FT9",
+      "source_ids": [
+        "FT8",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP006",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Scheduled request for full slot rejected; alternative may be chosen",
+      "evidence": "F FT8 FT9",
+      "source_ids": [
+        "FT8",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP007",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "In-progress capacity applies over entire preparation interval",
+      "evidence": "F FT9",
+      "source_ids": [
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP008",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Maximum allowed total ASAP lead time",
+      "evidence": "F FT9",
+      "source_ids": [
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP009",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Scheduled and ASAP orders compete for overlapping preparation capacity",
+      "evidence": "D FT9",
+      "source_ids": [
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP010",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Two concurrent checkouts for final capacity follow reservation policy",
+      "evidence": "D FT8 FT9",
+      "source_ids": [
+        "FT8",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP011",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Cancellation/expiration/failure releases reservation where promised",
+      "evidence": "D FT8 FT9",
+      "source_ids": [
+        "FT8",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP012",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Retry does not consume capacity twice; distinguish quote vs reservation",
+      "evidence": "D FT8 FT9",
+      "source_ids": [
+        "FT8",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP013",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Change quantity/custom time after quote: recalculate capacity consumption",
+      "evidence": "D FT8 FT9",
+      "source_ids": [
+        "FT8",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP014",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Next bucket full or closed; search beyond it only within allowed horizon",
+      "evidence": "D FT8 FT9",
+      "source_ids": [
+        "FT8",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "CP015",
+      "section": "Capacity and slot contention",
+      "scope": "core",
+      "target": "Capacity reduction between quote and submit; no false successful reservation",
+      "evidence": "D FT8 FT9",
+      "source_ids": [
+        "FT8",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV001",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Run applicable store/cart validation and report actionable errors",
+      "evidence": "R DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV002",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Invalid requested time produces specific time-related failure",
+      "evidence": "F DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV003",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "DoorDash revalidates stale checkout; same cart identifier retained",
+      "evidence": "R DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV004",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Revalidate exactly at local TTL boundary; distinguish expiration and transient error",
+      "evidence": "D DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV005",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Check selected time after menu availability changes",
+      "evidence": "D DD2 FT13",
+      "source_ids": [
+        "DD2",
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV006",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Check selected time after opening/closure/override changes",
+      "evidence": "D DD2 FT2",
+      "source_ids": [
+        "DD2",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV007",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Check ASAP after time advances beyond latest order cutoff",
+      "evidence": "D DD2 FT1",
+      "source_ids": [
+        "DD2",
+        "FT1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV008",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Check slot after concurrent capacity consumption",
+      "evidence": "D DD2 FT9",
+      "source_ids": [
+        "DD2",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV009",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Check time after cart composition or quantity changes",
+      "evidence": "D DD2 FT7",
+      "source_ids": [
+        "DD2",
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV010",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Submit direct forged/custom time that never appeared in available slots",
+      "evidence": "D DD2 SH2",
+      "source_ids": [
+        "DD2",
+        "SH2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV011",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Submit stale quote, another cart's quote or quote for different mode/store/address",
+      "evidence": "D DD2 SH2",
+      "source_ids": [
+        "DD2",
+        "SH2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV012",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Validate all errors according to local aggregation or fail-fast policy",
+      "evidence": "D DD2 SH2",
+      "source_ids": [
+        "DD2",
+        "SH2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV013",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Validation success is not proof of submit success after a state change",
+      "evidence": "D DD2 SH2",
+      "source_ids": [
+        "DD2",
+        "SH2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV014",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Timeout policy fail-open/fail-closed must match local explicit contract",
+      "evidence": "D DD2",
+      "source_ids": [
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV015",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Do not silently transform rejected custom time into ASAP",
+      "evidence": "D DD2 FT3",
+      "source_ids": [
+        "DD2",
+        "FT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV016",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "ASAP time drift: recalculate or preserve quote per documented policy",
+      "evidence": "D DD2 FT1",
+      "source_ids": [
+        "DD2",
+        "FT1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV017",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Rejected submission creates no partial order or leaked reservation",
+      "evidence": "D DD2 SH2",
+      "source_ids": [
+        "DD2",
+        "SH2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV018",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Identical input and same effective clock/config/state yield deterministic validation",
+      "evidence": "D DD2 SH2",
+      "source_ids": [
+        "DD2",
+        "SH2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV019",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Validate order fields against selected handoff time, not server receive time",
+      "evidence": "D DD2 FT13",
+      "source_ids": [
+        "DD2",
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OV020",
+      "section": "Order validation and checkout coherence",
+      "scope": "core",
+      "target": "Returned next available option is itself valid when evaluated under same snapshot",
+      "evidence": "D DD2 FT11",
+      "source_ids": [
+        "DD2",
+        "FT11"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH001",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Feature disabled vs enabled; strategy selection; no accidental capacity limit when disabled",
+      "evidence": "F FT8 FT9 FT15 OT1",
+      "source_ids": [
+        "FT8",
+        "FT9",
+        "FT15",
+        "OT1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH002",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Rolling thresholds for orders, item count and monetary value; independently enabled",
+      "evidence": "F OT3",
+      "source_ids": [
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH003",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Multiple active dynamic thresholds: any threshold can trigger extension in Deliverect",
+      "evidence": "F OT3",
+      "source_ids": [
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH004",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Order total definition for value threshold: discounts, fees, tax, currency, refunds",
+      "evidence": "D OT3",
+      "source_ids": [
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH005",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Count quantity vs line count vs modifier units; distinguish applicable definition",
+      "evidence": "D OT3",
+      "source_ids": [
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH006",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Window anchor: fixed bucket vs sliding lookback vs preparation overlap; do not conflate",
+      "evidence": "D FT8 FT15 OT3",
+      "source_ids": [
+        "FT8",
+        "FT15",
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH007",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Rolling boundary: event at now-window minus tick, equal, plus tick; age-out restores capacity",
+      "evidence": "D OT3",
+      "source_ids": [
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH008",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Count cap N-1/N/N+1; define whether prospective order is included in check",
+      "evidence": "D FT15",
+      "source_ids": [
+        "FT15"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH009",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Weighted load cap C-1/C/C+1; hard rejection vs soft threshold crossing",
+      "evidence": "D FT8",
+      "source_ids": [
+        "FT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH010",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Overlap interval: start equal prior completion vs one tick earlier; capacity throughout prep",
+      "evidence": "D FT9",
+      "source_ids": [
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH011",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Later scheduled reservation can block earlier ASAP even if kitchen idle now",
+      "evidence": "D FT9",
+      "source_ids": [
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH012",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "ASAP total lead-time cap, including wait; scheduled slot rejection when infeasible",
+      "evidence": "F FT9",
+      "source_ids": [
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH013",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "ASAP overflow enabled only for supported strategy; search within configured overflow",
+      "evidence": "F OT2",
+      "source_ids": [
+        "OT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH014",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Overflow limit boundary; multiple full buckets, service break, closed day, horizon exhaustion",
+      "evidence": "D OT2",
+      "source_ids": [
+        "OT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH015",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Scheduled weekday/time windows with independent prep setting; outside windows baseline",
+      "evidence": "F OT3",
+      "source_ids": [
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH016",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Manual busy mode and automatic throttling independent; combined delay possible",
+      "evidence": "F OT3 OT12",
+      "source_ids": [
+        "OT3",
+        "OT12"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH017",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Override activation/expiry/cancel while quote exists; next order uses correct effective setting",
+      "evidence": "D OT3 OT12",
+      "source_ids": [
+        "OT3",
+        "OT12"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH018",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Capacity scope per restaurant, kitchen, channel and fulfillment mode; shared vs isolated pools",
+      "evidence": "D FT9 OT3",
+      "source_ids": [
+        "FT9",
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH019",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Dine-in exemption when configured by platform; do not universally exempt",
+      "evidence": "F OT10",
+      "source_ids": [
+        "OT10"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH020",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Reservation lifecycle: quote/validate/submit/cancel/expire/fail/complete and exact-once release",
+      "evidence": "D FT9",
+      "source_ids": [
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH021",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Atomic competition for last capacity; retries and duplicate events cannot double-count",
+      "evidence": "D FT9",
+      "source_ids": [
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH022",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Custom reschedule moves reservation atomically or retains original on failure",
+      "evidence": "D FT9",
+      "source_ids": [
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH023",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Changing threshold below already committed load: no unauthorized cancellation or negative capacity",
+      "evidence": "D FT9 OT3",
+      "source_ids": [
+        "FT9",
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH024",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Capacity time basis: promised handoff bucket vs fire interval vs creation-time history",
+      "evidence": "D FT8 FT9",
+      "source_ids": [
+        "FT8",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH025",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "If throttling is already embedded in scheduled fire time, do not add it a second time",
+      "evidence": "D FT9 OT4",
+      "source_ids": [
+        "FT9",
+        "OT4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TH026",
+      "section": "Order throttling — independent capacity and admission policy",
+      "scope": "core",
+      "target": "Strategy composition: sum/max/precedence and limits; detect conflicting simultaneous rules",
+      "evidence": "D OT3",
+      "source_ids": [
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP001",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Separate pickup and delivery preparation configuration; distinguish quote vs pure kitchen duration",
+      "evidence": "F OT5 OT6",
+      "source_ids": [
+        "OT5",
+        "OT6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP002",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Fixed/manual vs dynamic preparation strategy; no size effect under fixed strategy",
+      "evidence": "F FT6 OT5",
+      "source_ids": [
+        "FT6",
+        "OT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP003",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Olo per-category make-time calibration at one and five items; marginal increment beyond one",
+      "evidence": "F FT7",
+      "source_ids": [
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP004",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Verify calibration points, interpolation, extrapolation, equal values and fractional rounding",
+      "evidence": "D FT7",
+      "source_ids": [
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP005",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Olo multi-category maximum estimate plus 5% per additional category, rounded down",
+      "evidence": "F FT7",
+      "source_ids": [
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP006",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Aggregation stable under line reorder and equivalent quantity split; distinguish category count",
+      "evidence": "D FT7",
+      "source_ids": [
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP007",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Order-level fixed, tiered or product-specific preparation extensions",
+      "evidence": "F OT3",
+      "source_ids": [
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP008",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Tier thresholds exact boundaries; multiple tiers, mixed items, variants and optional modifiers",
+      "evidence": "D OT3",
+      "source_ids": [
+        "OT3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP009",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Removal of slow item and quantity reduction triggers correct recomputation",
+      "evidence": "D OT3 FT7",
+      "source_ids": [
+        "OT3",
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP010",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Zero duration, missing category duration, invalid negative/overflow and explicit fallback",
+      "evidence": "D FT7 OT5",
+      "source_ids": [
+        "FT7",
+        "OT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP011",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Temporary lead-time extension: existing placed orders unchanged under Olo rules",
+      "evidence": "F FT10",
+      "source_ids": [
+        "FT10"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP012",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Scheduled Olo orders affected when handoff within extension; fire time moves earlier",
+      "evidence": "F FT10",
+      "source_ids": [
+        "FT10"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP013",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Olo make-time bucket consumes base plus extension; ASAP overflow can additionally delay",
+      "evidence": "F FT10",
+      "source_ids": [
+        "FT10"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP014",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Extension expiry boundary depends on relevant time axis (submission/handoff)",
+      "evidence": "D FT10",
+      "source_ids": [
+        "FT10"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP015",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Explicit required prep duration can override default for scheduled Toast orders",
+      "evidence": "F OT11",
+      "source_ids": [
+        "OT11"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP016",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Override permission, format, supported range, precedence and absence vs zero",
+      "evidence": "D OT11",
+      "source_ids": [
+        "OT11"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP017",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Fire immediately with adjusted prep estimate vs defer fire; distinct operational behavior",
+      "evidence": "F OT4",
+      "source_ids": [
+        "OT4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP018",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Preserve distinction between creation, fire, preparation start, ready, promised and actual times",
+      "evidence": "D OT4 OT7",
+      "source_ids": [
+        "OT4",
+        "OT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP019",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Entire prep interval fits kitchen calendar if continuous prep required; advance prep configurable",
+      "evidence": "D FT2 FT7",
+      "source_ids": [
+        "FT2",
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP020",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Menu availability evaluated at defined instant, independent of make-time calculation",
+      "evidence": "D FT7 FT13",
+      "source_ids": [
+        "FT7",
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP021",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Long order increases workload as well as its own lead time when configured",
+      "evidence": "D FT7 FT9",
+      "source_ids": [
+        "FT7",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "KP022",
+      "section": "Kitchen preparation time — independent workload model",
+      "scope": "core",
+      "target": "Same base prep under all paths: availability, cart quote, validation and order submission",
+      "evidence": "D OT3 OT5",
+      "source_ids": [
+        "OT3",
+        "OT5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT001",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Quote establishes address deliverability, fee and estimated timing",
+      "evidence": "F OT8",
+      "source_ids": [
+        "OT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT002",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Distinguish pickup ETA, pure travel duration and end-to-end dropoff duration",
+      "evidence": "D OT8",
+      "source_ids": [
+        "OT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT003",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Courier travel to restaurant may overlap kitchen prep; only residual wait after readiness is additive",
+      "evidence": "D OT8 FT16",
+      "source_ids": [
+        "OT8",
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT004",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Delivery duration source: fixed, zone/distance, provider estimate; fallback contract explicit",
+      "evidence": "D OT8",
+      "source_ids": [
+        "OT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT005",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Address change within zone, outside zone, boundary and different store; recalculate delivery",
+      "evidence": "D OT8 OT9",
+      "source_ids": [
+        "OT8",
+        "OT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT006",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Delivery estimate accepts specific ready-for-pickup timestamps; quote expiry currently 15 min in this API",
+      "evidence": "F OT9",
+      "source_ids": [
+        "OT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT007",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Quote TTL minus tick, equal, plus tick; binding to store/address/pickup time/order data where required",
+      "evidence": "D OT9",
+      "source_ids": [
+        "OT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT008",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Uber Direct pickup-ready/deadline and dropoff-ready/deadline constraints checked for applicable mode",
+      "evidence": "R FT16",
+      "source_ids": [
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT009",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Window minimum duration, chronological inequalities and lead/horizon limits at exact boundaries",
+      "evidence": "D FT16",
+      "source_ids": [
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT010",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Overlapping pickup/dropoff windows are not intrinsically invalid; actual trip feasibility required",
+      "evidence": "D FT16",
+      "source_ids": [
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT011",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Delivery crosses restaurant closing; independently evaluate pickup, kitchen and delivery calendars",
+      "evidence": "D FT16 FT2",
+      "source_ids": [
+        "FT16",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT012",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Delivery crosses midnight/DST or service break; use elapsed duration and local calendar rules",
+      "evidence": "D FT16 FT2",
+      "source_ids": [
+        "FT16",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT013",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Scheduled delivery backward calculation: customer handoff minus transit, then prep and applicable delay",
+      "evidence": "D FT16 FT10",
+      "source_ids": [
+        "FT16",
+        "FT10"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT014",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Capacity evaluated at kitchen interval, not customer dropoff bucket unless explicitly defined",
+      "evidence": "D FT16 FT9",
+      "source_ids": [
+        "FT16",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT015",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Courier unavailable, quote timeout, no service coverage or unreachable address; explicit error/fallback",
+      "evidence": "D FT16 OT8",
+      "source_ids": [
+        "FT16",
+        "OT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT016",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Changed delivery estimate invalidates custom slot or changes ASAP; no silent substitution",
+      "evidence": "D FT16 OT8",
+      "source_ids": [
+        "FT16",
+        "OT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT017",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Switch pickup to delivery and back: remove delivery-only time exactly once",
+      "evidence": "D OT8",
+      "source_ids": [
+        "OT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT018",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "No double-counting of delivery component when configured quote already includes it",
+      "evidence": "D OT8",
+      "source_ids": [
+        "OT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT019",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Delivery-only service schedule and customer selected window; early/late delivery policy",
+      "evidence": "D FT16",
+      "source_ids": [
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT020",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Provider horizon shorter than restaurant booking horizon; effective intersection",
+      "evidence": "D FT16 OT9",
+      "source_ids": [
+        "FT16",
+        "OT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT021",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Rounding at customer slot grid: apply correct phase; do not round each component without rule",
+      "evidence": "D OT8",
+      "source_ids": [
+        "OT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "DT022",
+      "section": "Delivery time — independent fulfillment feasibility",
+      "scope": "core",
+      "target": "Kitchen ready-time change propagates to delivery estimate and reservation validation",
+      "evidence": "D FT16 OT8",
+      "source_ids": [
+        "FT16",
+        "OT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV001",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "Cross product ASAP/custom × pickup/delivery × throttling enabled/disabled × open/closed",
+      "evidence": "D FT9 FT16",
+      "source_ids": [
+        "FT9",
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV002",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "Recompute after composition grows: longer prep can cross close, consume extra capacity and invalidate time",
+      "evidence": "D FT9 FT7",
+      "source_ids": [
+        "FT9",
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV003",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "Valid delivery slot may map backward to impossible kitchen start; reject or find explicit alternative",
+      "evidence": "D FT9 FT16",
+      "source_ids": [
+        "FT9",
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV004",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "Manual extension plus automatic queue delay plus delivery: disjoint components counted once",
+      "evidence": "D FT9 FT10",
+      "source_ids": [
+        "FT9",
+        "FT10"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV005",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "Scheduled order and ASAP competing for kitchen capacity when dropoff times differ",
+      "evidence": "D FT9 FT16",
+      "source_ids": [
+        "FT9",
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV006",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "A slot returned by availability must validate under identical clock/config/load snapshot",
+      "evidence": "D FT9 FT16",
+      "source_ids": [
+        "FT9",
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV007",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "Time/quote/load changes between availability, validate, submit; independently inject each change",
+      "evidence": "D FT9 OT9",
+      "source_ids": [
+        "FT9",
+        "OT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV008",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "Quote alone does not reserve capacity unless documented; distinguish read vs commit side effects",
+      "evidence": "D FT9 OT9",
+      "source_ids": [
+        "FT9",
+        "OT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV009",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "If custom time remains feasible after reduced duration, preserve promise unless customer requests change",
+      "evidence": "D FT9 FT16",
+      "source_ids": [
+        "FT9",
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV010",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "Return distinct reasons: closed, lead too short, throttle full, delivery unavailable, expired quote",
+      "evidence": "D FT9 FT16",
+      "source_ids": [
+        "FT9",
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV011",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "No feasible slot within horizon: explicit empty/unavailable, bounded search, no fabricated promise",
+      "evidence": "D FT9 FT16",
+      "source_ids": [
+        "FT9",
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TV012",
+      "section": "Combined time calculation and validation",
+      "scope": "core",
+      "target": "Compare time oracle against all returned timestamps and persisted order fields, not just status",
+      "evidence": "D FT9 FT16",
+      "source_ids": [
+        "FT9",
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M001",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Initial publication of a complete menu; verify downstream representation",
+      "evidence": "R DD1, W1",
+      "source_ids": [
+        "DD1",
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M002",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Update published item content without losing unaffected entries",
+      "evidence": "R DD1; D preservation",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M003",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Full replacement semantics, including removal of omitted objects",
+      "evidence": "R W1, UE4",
+      "source_ids": [
+        "W1",
+        "UE4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M004",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Pull initial and refreshed menu",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M005",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Async publication result and actionable rejection details",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M006",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Track menu synchronization status independently of submission",
+      "evidence": "F G1",
+      "source_ids": [
+        "G1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "M007",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Remove and restore item/option through configured mechanism",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M008",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Disable and re-enable whole menu",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M017",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Item image update reaches display; allow documented processing delay",
+      "evidence": "R DD1; F UE3",
+      "source_ids": [
+        "DD1",
+        "UE3"
+      ],
+      "suggested_priority": "P2"
+    },
+    {
+      "id": "M025",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Polling reconciles missed availability events",
+      "evidence": "R DD1; F T1",
+      "source_ids": [
+        "DD1",
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M027",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Update price independently of full menu",
+      "evidence": "R W1",
+      "source_ids": [
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M028",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Apply option price changes independently",
+      "evidence": "R W1",
+      "source_ids": [
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "M043",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Real-time updates and daily refresh capability",
+      "evidence": "R DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "M044",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Configuration removal detected by integration",
+      "evidence": "F T1",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "M045",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Stale menu data is detected and refreshed",
+      "evidence": "F T1, W1",
+      "source_ids": [
+        "T1",
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X001",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Published menu revision corresponds to coherent payload",
+      "evidence": "D W1, S2",
+      "source_ids": [
+        "W1",
+        "S2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X002",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Reader sees complete previous or complete new menu, not mixed revision, if atomic publication promised",
+      "evidence": "D W1",
+      "source_ids": [
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X003",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Late old menu update cannot roll back newer committed state",
+      "evidence": "D W1, S4",
+      "source_ids": [
+        "W1",
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X004",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Concurrent item patch and full-menu publish resolve according to conflict policy",
+      "evidence": "D W1, DD3",
+      "source_ids": [
+        "W1",
+        "DD3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X005",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Menu update success but lost invalidation; recovery by reconciliation",
+      "evidence": "D DD1, T1",
+      "source_ids": [
+        "DD1",
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X006",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Revision/payload cache mismatch and cache rebuild after source recovery",
+      "evidence": "D W1, S2",
+      "source_ids": [
+        "W1",
+        "S2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X007",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Duplicate menu/stock events cause no extra side effects",
+      "evidence": "D DD1, W1",
+      "source_ids": [
+        "DD1",
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X008",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Out-of-order stock events converge to intended current state",
+      "evidence": "D DD1, W1",
+      "source_ids": [
+        "DD1",
+        "W1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X009",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Failed publication does not replace last valid published menu",
+      "evidence": "D DD1",
+      "source_ids": [
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "X023",
+      "section": "Deferred track — menu synchronization and replication",
+      "scope": "deferred_menu_sync",
+      "target": "Cross-channel stale data and refresh delay bounded by local SLO",
+      "evidence": "D DD5, W1",
+      "source_ids": [
+        "DD5",
+        "W1"
+      ],
+      "suggested_priority": "P1"
+    },
+    {
+      "id": "P001",
+      "section": "Minimal payment boundary",
+      "scope": "payment_boundary",
+      "target": "Amount passed to payment matches authoritative checkout amount and currency",
+      "evidence": "R T1; D currency comparison",
+      "source_ids": [
+        "T1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "P002",
+      "section": "Minimal payment boundary",
+      "scope": "payment_boundary",
+      "target": "Rejected checkout does not accidentally produce an order/payment side effect",
+      "evidence": "D DD2, SH2",
+      "source_ids": [
+        "DD2",
+        "SH2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "P003",
+      "section": "Minimal payment boundary",
+      "scope": "payment_boundary",
+      "target": "Retry of order/payment handoff cannot duplicate the business transaction",
+      "evidence": "D S4",
+      "source_ids": [
+        "S4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "P004",
+      "section": "Minimal payment boundary",
+      "scope": "payment_boundary",
+      "target": "Cancellation invokes the locally required compensation or refund flow at most once",
+      "evidence": "D DD1, W4",
+      "source_ids": [
+        "DD1",
+        "W4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "P005",
+      "section": "Minimal payment boundary",
+      "scope": "payment_boundary",
+      "target": "Payment outcome and order state reconcile after ambiguous response",
+      "evidence": "D S8, UE2",
+      "source_ids": [
+        "S8",
+        "UE2"
+      ],
+      "suggested_priority": "P0"
+    }
+  ]
+}
