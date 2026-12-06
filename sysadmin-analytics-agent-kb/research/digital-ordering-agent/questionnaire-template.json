@@ -1,0 +1,890 @@
+{
+  "schema_version": 1,
+  "notice": "Blank questionnaire template. Fill only inside approved corporate environment. No local facts are asserted here.",
+  "catalog_path": "coverage-catalog.json",
+  "status_values": [
+    "confirmed",
+    "observed_only",
+    "not_applicable",
+    "unknown",
+    "disputed",
+    "blocked",
+    "deferred"
+  ],
+  "evidence_shape": {
+    "kind": "approved_requirement | api_contract | configuration | owner_decision | code | observation | test | run | other",
+    "locator": "local reference",
+    "revision": "version or commit",
+    "summary": "what this evidence establishes"
+  },
+  "questions": [
+    {
+      "id": "Q001",
+      "section": "Domain and entrypoints",
+      "scope": "core",
+      "question": "What services and API versions build, price, list available times, validate, submit and retrieve orders?",
+      "answer_expected": "Entrypoint → owner → input/output → dependencies → side effects; feature flags, markets and channels.",
+      "candidate_prefixes": [
+        "OG",
+        "O",
+        "OV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q002",
+      "section": "Domain and entrypoints",
+      "scope": "core",
+      "question": "What are the actual schemas and relations for MenuItem, modifiers, combo, item gift and combo gift?",
+      "answer_expected": "Field/discriminator, definition ID vs instance ID, reference paths, cardinality, supported nesting and examples of each.",
+      "candidate_prefixes": [
+        "OG",
+        "MC",
+        "GF"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q003",
+      "section": "Domain and entrypoints",
+      "scope": "core",
+      "question": "Which object operations and fulfillment/channel modes are supported, and which are deliberately unsupported?",
+      "answer_expected": "Feature/mode matrix with configuration scope, default and overrides.",
+      "candidate_prefixes": [
+        "M",
+        "C",
+        "OC"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q004",
+      "section": "Domain and entrypoints",
+      "scope": "core",
+      "question": "Which data sources and snapshots govern build/quote/validate/submit?",
+      "answer_expected": "Authority per field; clock, configuration, revision, dependencies; consistency and error policy.",
+      "candidate_prefixes": [
+        "OV",
+        "TV",
+        "X"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q005",
+      "section": "Order composition",
+      "scope": "core",
+      "question": "Can the same item occur standalone, inside multiple combos, as a gift and inside a gifted combo?",
+      "answer_expected": "Identity, merge/split rules and independent modifier paths; mixed-cart example.",
+      "candidate_prefixes": [
+        "OG",
+        "MC",
+        "OC"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q006",
+      "section": "Order composition",
+      "scope": "core",
+      "question": "How are modifier groups, required/default options, nested modifiers and repeatable options validated?",
+      "answer_expected": "Min/max per distinct choice vs quantity, per parent unit vs line, default removal, invalid relation and exact errors.",
+      "candidate_prefixes": [
+        "MC",
+        "M",
+        "OC"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q007",
+      "section": "Order composition",
+      "scope": "core",
+      "question": "How is a combo composed and edited?",
+      "answer_expected": "Required/optional slots, allowed item references, quantities, replacements, variants, invalid or missing component.",
+      "candidate_prefixes": [
+        "MC",
+        "OC",
+        "OG"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q008",
+      "section": "Order composition",
+      "scope": "core",
+      "question": "How are quantity, item/variant changes, additions, removal and line merges handled in each context?",
+      "answer_expected": "Accepted bounds, quantity propagation, stable instance IDs, preservation/revalidation of modifiers.",
+      "candidate_prefixes": [
+        "MC",
+        "OC",
+        "C"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q009",
+      "section": "Order composition",
+      "scope": "core",
+      "question": "Which availability conditions apply to items, combo children, modifiers and gifts?",
+      "answer_expected": "Store/channel/menu/item schedules, stock, current vs selected time, overrides and exact failure semantics.",
+      "candidate_prefixes": [
+        "M",
+        "OC",
+        "ST",
+        "GT"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q010",
+      "section": "Order composition",
+      "scope": "core",
+      "question": "How are base item, combo, modifiers, upgrades and quantity priced?",
+      "answer_expected": "Independent formula; pricing model, currency precision, per-unit vs per-line, parent vs child allocations.",
+      "candidate_prefixes": [
+        "C",
+        "MC",
+        "GP"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q011",
+      "section": "Gifts and fiscal price",
+      "scope": "core",
+      "question": "How is entitlement to item gifts and combo gifts established?",
+      "answer_expected": "Reward source, explicit vs automatic selection, valid object IDs, eligibility predicates and limits.",
+      "candidate_prefixes": [
+        "GF",
+        "OG"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q012",
+      "section": "Gifts and fiscal price",
+      "scope": "core",
+      "question": "Which thresholds, qualifying products, customers, time windows and compatibility conditions apply to gifts?",
+      "answer_expected": "Decision table; eligible subtotal and quantity, boundary inclusivity, invalidation, multiple rewards.",
+      "candidate_prefixes": [
+        "GF",
+        "DE",
+        "DV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q013",
+      "section": "Gifts and fiscal price",
+      "scope": "core",
+      "question": "Can each gift type be zero-priced or nominal-priced?",
+      "answer_expected": "Price strategy, minor/major unit, currency, scope/default/override, approved market/fiscal/POS authority.",
+      "candidate_prefixes": [
+        "GP",
+        "GF"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q014",
+      "section": "Gifts and fiscal price",
+      "scope": "core",
+      "question": "How does nominal gift price apply to quantity, combo components and modifiers?",
+      "answer_expected": "Per unit/line/reward, parent vs child allocation, fiscal floor, extras/upgrades, rounding and tax categories.",
+      "candidate_prefixes": [
+        "GP",
+        "MC"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q015",
+      "section": "Gifts and fiscal price",
+      "scope": "core",
+      "question": "How do removal, replacement, expiry, retry, cancellation and order changes affect gifts?",
+      "answer_expected": "Eligibility recomputation, entitlement consumption/release, effective price and side effects.",
+      "candidate_prefixes": [
+        "GF",
+        "GP",
+        "GT"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q016",
+      "section": "Order discounts",
+      "scope": "core",
+      "question": "Which order-level discounts exist and how are they activated?",
+      "answer_expected": "Fixed amount/percentage, automatic/code/manual, identity, configured values, supported scope.",
+      "candidate_prefixes": [
+        "DE",
+        "DC"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q017",
+      "section": "Order discounts",
+      "scope": "core",
+      "question": "What predicates determine discount eligibility?",
+      "answer_expected": "AND/OR decision table for amount, quantity, required/excluded products, customer, usage, restaurant, fulfillment, time; boundaries.",
+      "candidate_prefixes": [
+        "DE",
+        "GF"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q018",
+      "section": "Order discounts",
+      "scope": "core",
+      "question": "What amounts qualify and what amounts can be discounted?",
+      "answer_expected": "Separate qualifying and discountable bases; paid items, combos, gifts, modifiers, fees, tax, prior discounts.",
+      "candidate_prefixes": [
+        "DE",
+        "DC",
+        "GP"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q019",
+      "section": "Order discounts",
+      "scope": "core",
+      "question": "How is effective percentage/fixed discount calculated?",
+      "answer_expected": "Formula, maximum/minimum, cap or rejection, precision, rounding phase and worked examples.",
+      "candidate_prefixes": [
+        "DC",
+        "C"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q020",
+      "section": "Order discounts",
+      "scope": "core",
+      "question": "How do multiple discounts and gifts interact?",
+      "answer_expected": "Allowed combinations, order of operations, additive vs compound, incompatibility resolution, gift floor, circular dependencies.",
+      "candidate_prefixes": [
+        "DC",
+        "DV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q021",
+      "section": "Order discounts",
+      "scope": "core",
+      "question": "How are order discounts allocated across eligible lines and combo components?",
+      "answer_expected": "Allocation formula, residual tie-break, tax/fiscal floors, partial refund behavior; sum invariants.",
+      "candidate_prefixes": [
+        "DC",
+        "GP"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q022",
+      "section": "Order discounts",
+      "scope": "core",
+      "question": "When are discounts revalidated and usage reserved/consumed/released?",
+      "answer_expected": "Quote/validate/submit, expiry, changes, concurrency, retries and cancellation.",
+      "candidate_prefixes": [
+        "DV",
+        "X"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q023",
+      "section": "Tips and order totals",
+      "scope": "core",
+      "question": "Which tips are supported and under what conditions?",
+      "answer_expected": "Enablement, presets/custom, omitted/zero, recipient, fulfillment/channel/payment restrictions and distinction from service charge.",
+      "candidate_prefixes": [
+        "TP"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q024",
+      "section": "Tips and order totals",
+      "scope": "core",
+      "question": "How are tips calculated and recalculated?",
+      "answer_expected": "Fixed vs percentage, base, discounts/gifts/extras, tax/fees/delivery, limits, currency rounding and edits.",
+      "candidate_prefixes": [
+        "TP",
+        "DC",
+        "GP"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q025",
+      "section": "Tips and order totals",
+      "scope": "core",
+      "question": "What is the complete monetary calculation sequence and reconciliation contract?",
+      "answer_expected": "Ordered formulas for subtotal, discounts, gift nominal price, taxes, fees, delivery, tips and payable; independent worked examples.",
+      "candidate_prefixes": [
+        "C",
+        "GP",
+        "TP",
+        "DC"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q026",
+      "section": "Tips and order totals",
+      "scope": "core",
+      "question": "How are receipt, persisted order and payable amounts reconciled?",
+      "answer_expected": "Expected field mappings, tax and receipt policies; minimal payment boundary only, partial/full cancellation where supported.",
+      "candidate_prefixes": [
+        "TP",
+        "GP",
+        "P"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q027",
+      "section": "Calendar and schedules",
+      "scope": "core",
+      "question": "Which distinct schedules govern order acceptance, kitchen, pickup, delivery and menu eligibility?",
+      "answer_expected": "Calendar mapping per operation and time axis; timezone, service type, hierarchy/defaults.",
+      "candidate_prefixes": [
+        "FT",
+        "ST"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q028",
+      "section": "Calendar and schedules",
+      "scope": "core",
+      "question": "What happens before opening, after closing, during breaks and on closed days?",
+      "answer_expected": "Decision table for ASAP vs custom, pickup/delivery, outside-hours preorders, cutoff and next open day.",
+      "candidate_prefixes": [
+        "FT",
+        "ST"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q029",
+      "section": "Calendar and schedules",
+      "scope": "core",
+      "question": "How are overnight windows, business date, holidays, overrides and DST resolved?",
+      "answer_expected": "Precedence, interval boundaries, local timezone, overnight and exceptional examples.",
+      "candidate_prefixes": [
+        "FT",
+        "ST"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q030",
+      "section": "Calendar and schedules",
+      "scope": "core",
+      "question": "What are booking horizon, minimum lead time, slot grid and opening/closing inclusivity?",
+      "answer_expected": "Exact units, clock precision, calendar vs rolling horizon, grid anchor, cutoff, partial slots.",
+      "candidate_prefixes": [
+        "FT",
+        "AT",
+        "ST"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q031",
+      "section": "ASAP and custom time",
+      "scope": "core",
+      "question": "What does ASAP mean and how is it computed?",
+      "answer_expected": "Reference algorithm with time components and their precedence, rounding, fallback and no-slot behavior.",
+      "candidate_prefixes": [
+        "AT",
+        "KP",
+        "TH",
+        "DT"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q032",
+      "section": "ASAP and custom time",
+      "scope": "core",
+      "question": "Can ASAP roll forward across a closing time, break, day or capacity limit?",
+      "answer_expected": "Decision table, maximum wait/horizon, exact error and boundary examples.",
+      "candidate_prefixes": [
+        "AT",
+        "FT",
+        "TH"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q033",
+      "section": "ASAP and custom time",
+      "scope": "core",
+      "question": "How are available custom dates and time slots calculated?",
+      "answer_expected": "Forward/backward feasibility, interval/grid, lead time, prep and delivery calendars, ordering/sorting.",
+      "candidate_prefixes": [
+        "ST",
+        "FT",
+        "KP",
+        "DT"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q034",
+      "section": "ASAP and custom time",
+      "scope": "core",
+      "question": "How are custom times validated for all object contexts and time-sensitive promotions?",
+      "answer_expected": "Past/off-grid/outside horizon, incompatible item windows, gift/discount expiry, errors and revalidation.",
+      "candidate_prefixes": [
+        "ST",
+        "OV",
+        "GT"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q035",
+      "section": "ASAP and custom time",
+      "scope": "core",
+      "question": "How do time modes and fulfillment changes affect an existing order?",
+      "answer_expected": "ASAP↔custom and pickup↔delivery, selected time preservation/requote/rejection, cart price/eligibility changes.",
+      "candidate_prefixes": [
+        "AT",
+        "ST",
+        "OV",
+        "TV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q036",
+      "section": "Kitchen preparation and throttling",
+      "scope": "core",
+      "question": "What is kitchen preparation time and where does it come from?",
+      "answer_expected": "Fixed/dynamic, per item/category/order, configuration precedence, aggregation/rounding and independent formula.",
+      "candidate_prefixes": [
+        "KP",
+        "AT"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q037",
+      "section": "Kitchen preparation and throttling",
+      "scope": "core",
+      "question": "How do all four order object contexts, quantities, combo children and modifiers contribute to kitchen workload?",
+      "answer_expected": "Separate physical projection, parent/child count, zero/nominal price and paid extra behavior; mixed-order worked example.",
+      "candidate_prefixes": [
+        "KP",
+        "GT",
+        "TH"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q038",
+      "section": "Kitchen preparation and throttling",
+      "scope": "core",
+      "question": "What overrides/extensions or busy modes affect preparation vs waiting?",
+      "answer_expected": "Effective scope, precedence, activation/expiry, already placed orders, manual vs automatic; no double count.",
+      "candidate_prefixes": [
+        "KP",
+        "TH",
+        "AT"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q039",
+      "section": "Kitchen preparation and throttling",
+      "scope": "core",
+      "question": "What throttling strategies are supported?",
+      "answer_expected": "Disabled, delay-only, count/value/weighted fixed buckets, rolling windows, overlapping reservations or actual alternatives.",
+      "candidate_prefixes": [
+        "TH",
+        "CP"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q040",
+      "section": "Kitchen preparation and throttling",
+      "scope": "core",
+      "question": "What are throttle thresholds and capacity accounting rules?",
+      "answer_expected": "Units, window anchor, prospective inclusion, strict/soft threshold, monetary base, boundaries and scope.",
+      "candidate_prefixes": [
+        "TH",
+        "CP",
+        "DC"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q041",
+      "section": "Kitchen preparation and throttling",
+      "scope": "core",
+      "question": "How does full capacity affect ASAP and custom?",
+      "answer_expected": "Reject/overflow/next slot, lead cap, calendar/horizon interaction; selected time vs preparation interval.",
+      "candidate_prefixes": [
+        "TH",
+        "CP",
+        "AT",
+        "ST"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q042",
+      "section": "Kitchen preparation and throttling",
+      "scope": "core",
+      "question": "How are capacity reservations managed concurrently?",
+      "answer_expected": "Quote/validate/submit, release on fail/cancel/expiry, reschedule, duplicate request and exact-once policy.",
+      "candidate_prefixes": [
+        "TH",
+        "CP",
+        "TV",
+        "X"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q043",
+      "section": "Delivery time",
+      "scope": "core",
+      "question": "What is delivery time semantically and how is it calculated?",
+      "answer_expected": "Pure transit vs end-to-end quote, courier overlap/residual wait, source, configuration and fallback.",
+      "candidate_prefixes": [
+        "DT",
+        "AT"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q044",
+      "section": "Delivery time",
+      "scope": "core",
+      "question": "How does delivery time interact with kitchen, pickup and delivery schedules?",
+      "answer_expected": "Customer target backward feasibility, readiness and delivery windows, closing/midnight and cutoff.",
+      "candidate_prefixes": [
+        "DT",
+        "ST",
+        "FT"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q045",
+      "section": "Delivery time",
+      "scope": "core",
+      "question": "How do address, zone, mode, quote TTL and provider errors change feasibility?",
+      "answer_expected": "Boundary, quote binding, expiry, unavailability, changed duration and revalidation; no double count.",
+      "candidate_prefixes": [
+        "DT",
+        "OV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q046",
+      "section": "Validation, lifecycle and auditability",
+      "scope": "core",
+      "question": "Which validations run at build, calculate, list times, validate and submit, and in what order?",
+      "answer_expected": "Rule ownership, fail-fast/aggregate, error shape, invalid nested context, unsupported input and side effects.",
+      "candidate_prefixes": [
+        "OV",
+        "TV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q047",
+      "section": "Validation, lifecycle and auditability",
+      "scope": "core",
+      "question": "What changes invalidate quotes and reservations between operations?",
+      "answer_expected": "Time drift, menu availability, composition, schedule, throttle, delivery, discount and gift config; preserve/reject/requote.",
+      "candidate_prefixes": [
+        "OV",
+        "TV",
+        "X"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q048",
+      "section": "Validation, lifecycle and auditability",
+      "scope": "core",
+      "question": "What order states and transitions are relevant to ordering?",
+      "answer_expected": "Creation, acceptance, modification, cancellation, terminal transitions, retries and persisted fields; downstream only when relevant.",
+      "candidate_prefixes": [
+        "O",
+        "X"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q049",
+      "section": "Validation, lifecycle and auditability",
+      "scope": "core",
+      "question": "What invariants and concurrency guarantees are promised?",
+      "answer_expected": "No duplicate order, no partial effects, capacity/entitlement consistency, conflict policy and recovery.",
+      "candidate_prefixes": [
+        "O",
+        "X",
+        "TV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q050",
+      "section": "Validation, lifecycle and auditability",
+      "scope": "core",
+      "question": "How can tests control clock, configuration, menu fixtures, capacity and dependencies?",
+      "answer_expected": "Available test layers, platform IDs, setup/cleanup, environment limitations and repeatability.",
+      "candidate_prefixes": [
+        "C",
+        "OV",
+        "TV"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q051",
+      "section": "Optional deferred tracks",
+      "scope": "deferred",
+      "question": "What menu publication/sync behavior must be in scope if explicitly requested?",
+      "answer_expected": "Only record relevant discovery; do not expand replication/cache audit by default.",
+      "candidate_prefixes": [
+        "M",
+        "X"
+      ],
+      "status": "deferred",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    },
+    {
+      "id": "Q052",
+      "section": "Optional deferred tracks",
+      "scope": "payment_boundary",
+      "question": "What payment boundary invariants are necessary for order correctness?",
+      "answer_expected": "Amount/currency consistency, no duplicate charge/order, cancellation compensation; no payment processor coverage expansion.",
+      "candidate_prefixes": [
+        "P"
+      ],
+      "status": "unknown",
+      "answer": null,
+      "evidence": [],
+      "open_issues": [],
+      "local_obligation_ids": []
+    }
+  ]
+}

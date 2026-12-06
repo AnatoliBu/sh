@@ -7,18 +7,21 @@ belongs in this public repository.
 
 ## Inputs and reading order
 
-1. Read this file, [verified reference notes](reference-notes.md) and
+1. Read this file and [product discovery questionnaire](questionnaire.md).
+   Fill a corporate-local copy of [questionnaire-template.json](questionnaire-template.json)
+   from actual product evidence before normative coverage conclusions.
+2. Use [verified reference notes](reference-notes.md),
    [order composition object contexts](order-composition-contexts.md), and
    [tips and nominal-price gifts](tips-and-nominal-gifts.md), and
    [order discounts](order-discounts.md).
-2. Load [machine-readable candidate catalog](coverage-catalog.json); filter by
+3. Load [machine-readable candidate catalog](coverage-catalog.json); filter by
    feature and scope. Use the [original research](../digital-ordering-qa-requirements.md)
    for context, source links and numerical examples. The JSON combines a snapshot of
    that research with feature extensions, not a product specification.
-3. Inspect the local repositories and platform. Use the
+4. Inspect the local repositories and platform. Use the
    [audit output schema](audit-result.schema.json) for portable results; adapt
    to the corporate platform's existing model instead of replacing it.
-4. Produce evidence-backed local coverage and a prioritized gap backlog before
+5. Produce evidence-backed local coverage and a prioritized gap backlog before
    adding tests.
 
 ## Mission and scope
@@ -87,7 +90,7 @@ Record which test layers and fixtures can exercise them.
 
 ## Phase 1 — reconstruct local business rules
 
-Build a local feature-policy matrix. For each supported policy, cite concrete
+First complete the product discovery questionnaire, then build a local feature-policy matrix. For each supported policy, cite concrete
 internal evidence (document section, API contract version, config key and
 scope, source file/symbol/line at commit, approved decision).
 
@@ -117,6 +120,11 @@ one local requirement where appropriate. Do not treat candidate row counts as in
 local requirements. Retain unresolved and non-applicable rows with rationale.
 
 ## Phase 2 — inspect real test coverage
+
+Use the filled questionnaire and confirmed local obligations as the baseline.
+Map each obligation back to its question IDs. Compare external references to
+identify unanswered questions, then revisit local evidence before assigning
+normative expected results. Report unresolved questions independently.
 
 Inventory test platform and repo separately. Link platform IDs to automated
 methods/parameterizations and execution history when possible. Do not trust
@@ -223,7 +231,8 @@ the public catalog's suggested priority alone.
 
 ## Ready-to-run task for the corporate agent
 
-Read this handoff, verified reference notes and catalog. Use available corporate
+Read this handoff and complete the product discovery questionnaire first.
+Then compare with verified reference notes and catalog. Use available corporate
 repo and test-platform tools to reconstruct the supported ordering domain, map
 local rules to industry candidates, and inspect existing coverage at assertion
 and parameter level. Prioritize Order Composition, Order Validation, ASAP,

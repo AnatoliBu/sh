@@ -54,6 +54,10 @@
           "items": {
             "type": "string"
           }
+        },
+        "questionnaire_locator": {
+          "type": "string",
+          "description": "Corporate-local filled questionnaire reference; never export it to public storage."
         }
       },
       "additionalProperties": false
@@ -208,6 +212,15 @@
               },
               "additionalProperties": false
             }
+          },
+          "question_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^Q[0-9]{3,}$"
+            },
+            "description": "Questionnaire IDs supporting this local obligation, including locally added questions."
           }
         },
         "additionalProperties": false
