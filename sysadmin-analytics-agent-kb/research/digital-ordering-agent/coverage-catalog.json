@@ -3,7 +3,7 @@
   "as_of": "2026-12-06",
   "source_commit": "ff70fd43d50b452771c845fa8f25c170935dd801",
   "source_path": "sysadmin-analytics-agent-kb/research/digital-ordering-qa-requirements.md",
-  "notice": "Generated snapshot of candidate research, not local requirements. R/F/D labels are original research classifications; verify applicability and evidence. Detailed verified notes cover a subset only. Do not use row count as denominator.",
+  "notice": "Candidate research, not local requirements. Original 388 rows are a snapshot of the source document at source_commit; additional object-context rows derive from order-composition-contexts.md. R/F/D are research classifications; verify applicability and evidence. Do not use row count as denominator.",
   "sources": {
     "DD1": {
       "scope": "DoorDash partner certification, menu/availability/order",
@@ -354,6 +354,36 @@
       "scope": "Deliverect manual busy mode",
       "title": "Official documentation",
       "url": "https://help.deliverect.com/en/articles/7978972-use-busy-mode-to-temporarily-delay-orders-or-close-a-location"
+    },
+    "CG1": {
+      "scope": "Toast customizable combo configuration; not a dedicated combo-object contract",
+      "title": "Build a customizable meal combo",
+      "url": "https://support.toasttab.com/en/article/How-do-I-create-a-customizable-item-bundle-that-guests-can-order-online"
+    },
+    "CG2": {
+      "scope": "Toast modifier and parent quantity validation",
+      "title": "Specifying modifiers and instructions",
+      "url": "https://dev.toasttab.com/doc/devguide/apiSpecifyingModifiersAndInstructions.html"
+    },
+    "CG3": {
+      "scope": "Toast BOGO and combo discount qualification",
+      "title": "Working with order discounts",
+      "url": "https://doc.toasttab.com/doc/devguide/apiDiscountingOrders.html"
+    },
+    "CG4": {
+      "scope": "Olo free item offer qualification and modifier discount scope",
+      "title": "Free Item Offer",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/46337669299867-Free-Item-Offer"
+    },
+    "CG5": {
+      "scope": "Shopify Buy X Get Y qualification and explicit cart addition",
+      "title": "Buy X get Y discounts",
+      "url": "https://help.shopify.com/en/manual/discounts/discount-types/buy-x-get-y"
+    },
+    "CG6": {
+      "scope": "Shopify promotion combination policy",
+      "title": "Combining discounts",
+      "url": "https://help.shopify.com/en/manual/discounts/discount-combinations"
     }
   },
   "candidates": [
@@ -4817,6 +4847,676 @@
         "UE2"
       ],
       "suggested_priority": "P0"
+    },
+    {
+      "id": "OG001",
+      "section": "Object graph and identity",
+      "scope": "core",
+      "target": "Discover separate regular item, combo, item gift and combo gift object schemas and their references",
+      "evidence": "D CG1 CG2 T3",
+      "source_ids": [
+        "CG1",
+        "CG2",
+        "T3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OG002",
+      "section": "Object graph and identity",
+      "scope": "core",
+      "target": "Validate item ID, combo ID, gift identity and reference context independently; do not conflate equal IDs across namespaces",
+      "evidence": "D CG1 T3",
+      "source_ids": [
+        "CG1",
+        "T3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OG003",
+      "section": "Object graph and identity",
+      "scope": "core",
+      "target": "Resolve combo component item references; missing, foreign, inactive or wrong-type references",
+      "evidence": "D CG1 T3",
+      "source_ids": [
+        "CG1",
+        "T3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OG004",
+      "section": "Object graph and identity",
+      "scope": "core",
+      "target": "Same underlying item standalone and in several combos: independent selected modifier state",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OG005",
+      "section": "Object graph and identity",
+      "scope": "core",
+      "target": "Same item repeated inside one combo: distinguish component position and instance identity",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OG006",
+      "section": "Object graph and identity",
+      "scope": "core",
+      "target": "Paid and gift instances of same item coexist without losing entitlement, pricing or modifier context",
+      "evidence": "D CG1 CG4",
+      "source_ids": [
+        "CG1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OG007",
+      "section": "Object graph and identity",
+      "scope": "core",
+      "target": "Paid combo and gifted instance of same combo coexist without cross-instance edits",
+      "evidence": "D CG1 CG4",
+      "source_ids": [
+        "CG1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OG008",
+      "section": "Object graph and identity",
+      "scope": "core",
+      "target": "Round-trip all four shapes through builder, pricing, validation, submission and persisted retrieval",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OG009",
+      "section": "Object graph and identity",
+      "scope": "core",
+      "target": "Reject unsupported graph shapes: nested combos, cycles or gift-in-gift only according to local schema",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "OG010",
+      "section": "Object graph and identity",
+      "scope": "core",
+      "target": "Wrong discriminator, missing mandatory fields, null/empty list and incompatible fields per object type",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC001",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "Required, optional, min/max and default modifiers for regular item vs item gift",
+      "evidence": "D CG2 T2",
+      "source_ids": [
+        "CG2",
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC002",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "Same modifier checks for every item reference in paid combo and combo gift",
+      "evidence": "D CG1 CG2 T2",
+      "source_ids": [
+        "CG1",
+        "CG2",
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC003",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "Required combo component slot, optional slot, min/max selection and alternative item eligibility",
+      "evidence": "D CG1 T2",
+      "source_ids": [
+        "CG1",
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC004",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "Selected combo variant determines permissible item choices and modifier groups",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC005",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "Combo quantity >1: per-instance vs shared component configuration and quantity multiplication",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC006",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "Modifier cardinality per unit vs aggregate quantity, repeated modifier and nested parent association",
+      "evidence": "D CG2 T2",
+      "source_ids": [
+        "CG2",
+        "T2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC007",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "Same child item in two slots with different modifiers; no unintended collapse",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC008",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "Replacing component revalidates modifier selections; rejected edit preserves prior configuration if promised",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC009",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "Removing required component or required modifier rejects invalid final object",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC010",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "All item contexts: unknown option, option from wrong item/group, unavailable option and nested constraint",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC011",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "Mixed cart edit, split/merge, quantity changes and deletion preserve object kind and parent association",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "MC012",
+      "section": "Modifier and combo composition",
+      "scope": "core",
+      "target": "One invalid component among many: error points to relevant object and path when supported",
+      "evidence": "D CG1 CG2",
+      "source_ids": [
+        "CG1",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF001",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Discover regular gift vs combo gift entitlement source: explicit selection, automatic insertion, coupon, loyalty or other supported rule",
+      "evidence": "D CG3 CG4 CG5",
+      "source_ids": [
+        "CG3",
+        "CG4",
+        "CG5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF002",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Eligible and ineligible item gift or combo gift references; wrong reward type and spoofed gift status",
+      "evidence": "D CG3 CG4",
+      "source_ids": [
+        "CG3",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF003",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Trigger threshold before/equal/after by quantity or eligible spend; define qualifying subtotal",
+      "evidence": "D CG3 CG4 CG5",
+      "source_ids": [
+        "CG3",
+        "CG4",
+        "CG5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF004",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Gift quantity and redemption limit; duplicate entitlement and simultaneous redemption policy",
+      "evidence": "D CG3 CG4 CG5",
+      "source_ids": [
+        "CG3",
+        "CG4",
+        "CG5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF005",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Adding/removing qualifying purchase recalculates gift eligibility according to contract",
+      "evidence": "D CG4 CG5",
+      "source_ids": [
+        "CG4",
+        "CG5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF006",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Expiry, customer/location/channel restrictions and selected fulfillment time vs redemption time",
+      "evidence": "D CG4 CG5",
+      "source_ids": [
+        "CG4",
+        "CG5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF007",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Free base item with priced required/optional modifier: base-only waiver vs total waiver",
+      "evidence": "D CG4 CG2",
+      "source_ids": [
+        "CG4",
+        "CG2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF008",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Gift combo base price vs component upgrades, extra modifiers and surcharges; independently verify policy",
+      "evidence": "D CG1 CG4",
+      "source_ids": [
+        "CG1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF009",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Gift item also purchased normally: correct eligible quantity allocation, not all instances free",
+      "evidence": "D CG3 CG4",
+      "source_ids": [
+        "CG3",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF010",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Paid combo plus gifted combo: allocation and promotion stacking; avoid double discount",
+      "evidence": "D CG3 CG4 CG6",
+      "source_ids": [
+        "CG3",
+        "CG4",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF011",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Gift-only order, multiple distinct gifts, item gift plus combo gift: eligibility and minimum order policy",
+      "evidence": "D CG3 CG4 CG6",
+      "source_ids": [
+        "CG3",
+        "CG4",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF012",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Server rejects forged gift amount, wrong reference, missing entitlement or replay according to contract",
+      "evidence": "D CG3 CG4",
+      "source_ids": [
+        "CG3",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF013",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Removing or replacing gift item/child invalidates entitlement or preserves it according to allowed choice set",
+      "evidence": "D CG3 CG4",
+      "source_ids": [
+        "CG3",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF014",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Gift tax, rounding, subtotal, fees and minimum spend derived from local monetary policy",
+      "evidence": "D CG3 CG4",
+      "source_ids": [
+        "CG3",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF015",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Checkout revalidates gift eligibility after price, composition, schedule or promotion changes",
+      "evidence": "D CG3 CG4",
+      "source_ids": [
+        "CG3",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GF016",
+      "section": "Gift eligibility, price and lifecycle",
+      "scope": "core",
+      "target": "Failed submit, cancel, retry and reschedule do not consume or release entitlement more than intended",
+      "evidence": "D CG3 CG4",
+      "source_ids": [
+        "CG3",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT001",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Discover whether regular/gift items and combo children contribute equally to kitchen preparation workload",
+      "evidence": "D CG1 CG4 FT7",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT002",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Discover throttle units: top-level lines, combo units, physical item count, modifier count, paid amount or prep minutes",
+      "evidence": "D CG1 CG4 FT8",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "FT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT003",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Zero-priced item gift and combo gift can occupy production capacity; confirm applicable local rule",
+      "evidence": "D CG1 CG4 FT9",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT004",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Combo parent and child workload aggregation: no double count or accidental omission",
+      "evidence": "D CG1 FT7",
+      "source_ids": [
+        "CG1",
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT005",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Component replacement or modifier change affects preparation duration only if local model says so",
+      "evidence": "D CG1 CG2 FT7",
+      "source_ids": [
+        "CG1",
+        "CG2",
+        "FT7"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT006",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Each applicable child and modifier available at selected time; conflicting schedules inside combo/gift",
+      "evidence": "D CG1 CG4 FT13",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT007",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Item gift or combo gift available now but unavailable at custom time, and inverse",
+      "evidence": "D CG1 CG4 FT13",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "FT13"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT008",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Adding gift near closing/cutoff may invalidate earlier ASAP/custom quote through longer preparation",
+      "evidence": "D CG1 CG4 FT2",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "FT2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT009",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Adding gift or combo changes capacity/overflow outcome; removing it recomputes where applicable",
+      "evidence": "D CG1 CG4 FT9",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT010",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Gift/combos influence delivery eligibility or duration only where local size, category or provider rule applies",
+      "evidence": "D CG1 CG4 FT16",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "FT16"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT011",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Mixed cart of all four types with one invalid nested object; validate exact error and side effects",
+      "evidence": "D CG1 CG4 DD2",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT012",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Availability/quote/validate/submit use equivalent object graph and policy under same snapshot",
+      "evidence": "D CG1 CG4 DD2",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT013",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Change fulfillment mode, address or time: revalidate paid and gift object contexts",
+      "evidence": "D CG1 CG4 DD2",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT014",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Quote-to-submit mutation of gift eligibility, combo child availability or workload; check stale quote policy",
+      "evidence": "D CG1 CG4 DD2",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GT015",
+      "section": "Composition × time, capacity and validation",
+      "scope": "core",
+      "target": "Two mixed orders competing for capacity: count actual configured workload and reserve/release once",
+      "evidence": "D CG1 CG4 FT9",
+      "source_ids": [
+        "CG1",
+        "CG4",
+        "FT9"
+      ],
+      "suggested_priority": "P0"
+    }
+  ],
+  "extensions": [
+    {
+      "path": "sysadmin-analytics-agent-kb/research/digital-ordering-agent/order-composition-contexts.md",
+      "prefixes": [
+        "OG",
+        "MC",
+        "GF",
+        "GT"
+      ],
+      "count": 53,
+      "as_of": "2026-12-06"
     }
   ]
 }

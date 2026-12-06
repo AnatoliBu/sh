@@ -7,11 +7,12 @@ belongs in this public repository.
 
 ## Inputs and reading order
 
-1. Read this file and [verified reference notes](reference-notes.md).
+1. Read this file, [verified reference notes](reference-notes.md) and
+   [order composition object contexts](order-composition-contexts.md).
 2. Load [machine-readable candidate catalog](coverage-catalog.json); filter by
    feature and scope. Use the [original research](../digital-ordering-qa-requirements.md)
-   for context, source links and numerical examples. The JSON is a snapshot of
-   that research, not an independent product specification.
+   for context, source links and numerical examples. The JSON combines a snapshot of
+   that research with object-context candidates, not a product specification.
 3. Inspect the local repositories and platform. Use the
    [audit output schema](audit-result.schema.json) for portable results; adapt
    to the corporate platform's existing model instead of replacing it.
@@ -25,7 +26,7 @@ Do not maximize test counts. Default scope, in approximate priority order:
 
 | Feature | Catalog IDs | Audit focus |
 | --- | --- | --- |
-| Order composition | OC, M, C | Products, variants, nested modifiers, constraints, combos, quantities, pricing |
+| Order composition | OG, MC, GF, GT, OC, M, C | Regular items, modifiers, combo references, item gifts and combo gifts |
 | Restaurant schedules | FT (three-digit IDs) | Acceptance, fulfillment, service types, exceptions, gaps, overnight |
 | ASAP | AT | Earliest feasible customer promise and failure behavior |
 | Custom time | ST | Same-day and future slots, horizon, grid and cutoffs |
@@ -97,13 +98,14 @@ scope, source file/symbol/line at commit, approved decision).
 | Threshold | Count units, time basis, prospective inclusion, soft/hard cap, cap scope |
 | Overflow | Reject, next slot, bounded wait; max applies to kitchen or total customer lead |
 | Delivery | Pure travel, residual wait, combined quote; source, TTL, mode/address scope |
-| Composition | Modifier cardinality, quantities, default removal, nested paths, pricing and time eligibility |
+| Composition | Four object contexts, identity/parent paths, modifier cardinality, quantities and time eligibility |
+| Gifts | Item gift vs combo gift, entitlement, modifier/upgrade price and workload contribution |
 | Revalidation | Quote validity, changes after quote, conflict policy, error semantics, side effects |
 
 Identify flag combinations, defaults, inheritance and overrides; unsupported
 features are not coverage gaps. Derive atomic local requirements with stable IDs
 and precise preconditions, result and invariant. Link multiple industry IDs to
-one local requirement where appropriate. Do not treat 388 candidate rows as 388
+one local requirement where appropriate. Do not treat candidate row counts as independent
 local requirements. Retain unresolved and non-applicable rows with rationale.
 
 ## Phase 2 — inspect real test coverage
@@ -143,6 +145,8 @@ Required high-risk interaction families, when supported:
 - ASAP/custom × open/closed/gap/cutoff × pickup/delivery.
 - Current-time and selected-time menu availability; cart of conflicting windows.
 - Kitchen prep changes after quantity/modifier/category change.
+- Same MenuItem across regular, combo, gift and gift-combo contexts; separate
+  modifier selections, price, entitlement, physical load and availability.
 - Throttle threshold, bucket/rolling/interval edges, existing future reservations.
 - Delivery quote/address changes and cutoff crossing; no duplicated duration.
 - Same-day, tomorrow, several days, horizon boundary, midnight, DST.
