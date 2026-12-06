@@ -1,7 +1,7 @@
 # Agent KB CI Report
 
-Generated at: `2026-11-03T09:01:46Z`
-Git SHA: `283b82f571663c1f2fbea89b955e5dc91e15c299`
+Generated at: `2026-12-06T16:15:20Z`
+Git SHA: `e2eae65cd66d2079efebc617ed01f4c5da555f53`
 Quartz engine: `AnatoliBu/quartz`
 Quartz branch: `agent-kb-v5`
 
@@ -136,7 +136,7 @@ python sysadmin-analytics-agent-kb/tools/validate_plugin_release.py --base 'HEAD
 Output:
 
 ```text
-Release validation passed (изменены: model-weight-repair, версии не пинятся)
+Release validation passed (пакеты не менялись относительно HEAD^)
 
 ```
 
@@ -379,9 +379,9 @@ Warning: content/video-color/tooling.md isn't yet tracked by git, dates will be 
 
 Warning: content/video-color/workflows/end-to-end-color-pipeline.md isn't yet tracked by git, dates will be inaccurate
 Parsed 165 Markdown files in 2s
-Filtered out 0 files in 209μs
+Filtered out 0 files in 164μs
 Emitting files
-Emitted 212 files to `public` in 470ms
+Emitted 212 files to `public` in 455ms
 Done processing 165 files in 3s
 
 ```
@@ -399,7 +399,7 @@ Output:
 ```text
 markdownlint-cli2 v0.18.1 (markdownlint v0.38.0)
 Finding: sysadmin-analytics-agent-kb/**/*.md plugins/**/*.md
-Linting: 306 file(s)
+Linting: 307 file(s)
 Summary: 0 error(s)
 
 ```
