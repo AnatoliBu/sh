@@ -1,7 +1,7 @@
 # Agent KB CI Report
 
-Generated at: `2026-12-06T16:18:03Z`
-Git SHA: `16226996c097ff38769d53604f4f3f536d5337be`
+Generated at: `2026-12-06T16:21:23Z`
+Git SHA: `56f3b187398280f52eae04e4407d2c739e5ac9db`
 Quartz engine: `AnatoliBu/quartz`
 Quartz branch: `agent-kb-v5`
 
@@ -378,10 +378,10 @@ Warning: content/video-color/sources.md isn't yet tracked by git, dates will be 
 Warning: content/video-color/tooling.md isn't yet tracked by git, dates will be inaccurate
 
 Warning: content/video-color/workflows/end-to-end-color-pipeline.md isn't yet tracked by git, dates will be inaccurate
-Parsed 165 Markdown files in 2s
-Filtered out 0 files in 174μs
+Parsed 165 Markdown files in 1s
+Filtered out 0 files in 149μs
 Emitting files
-Emitted 212 files to `public` in 464ms
+Emitted 212 files to `public` in 501ms
 Done processing 165 files in 2s
 
 ```
