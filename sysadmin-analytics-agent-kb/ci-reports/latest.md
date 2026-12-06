@@ -1,7 +1,7 @@
 # Agent KB CI Report
 
-Generated at: `2026-12-06T16:24:51Z`
-Git SHA: `052aa3c328748ee825188e2566bf7f61d5974237`
+Generated at: `2026-12-06T16:25:42Z`
+Git SHA: `f2182be14524f1bfbe828c918f47c4ece6551889`
 Quartz engine: `AnatoliBu/quartz`
 Quartz branch: `agent-kb-v5`
 
@@ -379,9 +379,9 @@ Warning: content/video-color/tooling.md isn't yet tracked by git, dates will be 
 
 Warning: content/video-color/workflows/end-to-end-color-pipeline.md isn't yet tracked by git, dates will be inaccurate
 Parsed 165 Markdown files in 1s
-Filtered out 0 files in 148μs
+Filtered out 0 files in 158μs
 Emitting files
-Emitted 212 files to `public` in 324ms
+Emitted 212 files to `public` in 369ms
 Done processing 165 files in 2s
 
 ```
@@ -401,6 +401,6 @@ markdownlint-cli2 v0.18.1 (markdownlint v0.38.0)
 Finding: sysadmin-analytics-agent-kb/**/*.md plugins/**/*.md
 Linting: 307 file(s)
 Summary: 1 error(s)
-sysadmin-analytics-agent-kb/research/digital-ordering-qa-requirements.md:544 MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]
+sysadmin-analytics-agent-kb/research/digital-ordering-qa-requirements.md:542 MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]
 
 ```
