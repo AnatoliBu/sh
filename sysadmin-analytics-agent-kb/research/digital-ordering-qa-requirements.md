@@ -73,6 +73,23 @@ necessarily a single test.
 | G1 | Grab official SDK, API surface only | [GrabFood Java SDK](https://github.com/grab/grabfood-api-sdk-java) |
 | O1 | Olo official integration capability overview, not full contract | [OloCloud](https://olosupport.zendesk.com/hc/en-us/articles/115005674526-What-is-OloCloud) |
 
+| FT1 | Toast wait-time calculation | [Calculating order wait time](https://doc.toasttab.com/doc/devguide/calculatingOrderWaitTime.html) |
+| FT2 | Toast schedule, exceptions and cutoff modes | [Online ordering schedules](https://doc.toasttab.com/doc/devguide/apiGettingOnlineOrderingSchedules.html) |
+| FT3 | Toast scheduled order timestamps | [Scheduling future orders](https://doc.toasttab.com/doc/devguide/orders_api_future_orders.html) |
+| FT4 | Deliverect independent scheduling options | [Ordering slots](https://help.deliverect.com/en/articles/16596543-online-ordering-adjust-ordering-slots) |
+| FT5 | Flipdish pre-order rules | [Configure pre-ordering](https://help.flipdish.com/en/articles/9585385-configure-pre-ordering) |
+| FT6 | Olo lead time and capacity strategies | [Lead time vs throttling](https://olosupport.zendesk.com/hc/en-us/articles/360059275831-Lead-Time-Strategies-vs-Order-Throttling-Strategies) |
+| FT7 | Olo category/quantity make time | [Estimated make time](https://olosupport.zendesk.com/hc/en-us/articles/115001590006-Estimated-Make-Time) |
+| FT8 | Olo slot-based capacity | [Make time minutes per period](https://olosupport.zendesk.com/hc/en-us/articles/360039749451-Make-Time-Minutes-Per-Period-Throttling-Strategy) |
+| FT9 | Olo rolling capacity | [Orders-in-progress limits](https://olosupport.zendesk.com/hc/en-us/articles/13294124769179-Orders-in-Progress-Limits-Throttling-Strategy) |
+| FT10 | Olo temporary lead-time extension | [Lead time extension](https://olosupport.zendesk.com/hc/en-us/articles/360054839092-Lead-Time-Extension-Tool) |
+| FT11 | Wix current slot endpoint | [Calculate slots for date](https://dev.wix.com/docs/api-reference/business-solutions/restaurants/online-orders/operations/calculate-available-time-slots-for-date) |
+| FT12 | Wix current first slot per menu endpoint | [Calculate first slots per menu](https://dev.wix.com/docs/api-reference/business-solutions/restaurants/online-orders/operations/calculate-first-available-time-slots-per-menu) |
+| FT13 | Uber Eats scheduled menu availability | [Scheduled orders](https://help.uber.com/merchants-and-restaurants/article/what-are-scheduled-orders?nodeId=e8995860-3492-4ab4-95a1-38879ac71449) |
+| FT14 | DoorDash scheduled order dispatch | [Orders FAQ](https://developer.doordash.com/en-US/docs/marketplace/faq/order/) |
+| FT15 | Olo count-based slot capacity | [Orders per window](https://olosupport.zendesk.com/hc/en-us/articles/360039750371-Orders-Per-Window-Throttling-Strategy) |
+| FT16 | Uber Direct pickup and delivery windows | [Delivery windows](https://developer.uber.com/docs/deliveries/guides/delivery-window) |
+
 Official developer contracts are primary evidence of their own platforms.
 Vendor SDK operation names demonstrate supported surfaces but not complete
 business semantics. Olo and Grab remain lower-detail leads.
@@ -254,6 +271,262 @@ implementation or an exact consistency guarantee.
 | X022 | Correlation across menu publication, cart validation and order injection | D DD1, DD2 | P1 |
 | X024 | Replaying an event with same ID but changed content follows defined conflict policy | D S4, UE8 | P0 |
 | X025 | API evolution preserves old consumers or versioned compatibility | D UE1 | P1 |
+
+## Priority expansion — composition, fulfillment time and validation
+
+This is the primary research focus, ahead of integration and downstream order
+status coverage. Detailed IDs refine earlier M/C/O/X targets; they are not
+independent requirements for a coverage-percentage denominator. Evidence class
+R/F refers only to the named vendor; D is a proposed test partition. Payment
+and menu synchronization are not expanded here.
+
+### Order composition and configuration
+
+| ID | Coverage target | Evidence | Priority |
+| --- | --- | --- | --- |
+| OC001 | Required group present; min-1, min, max, max+1 choices per parent | R T2 | P0 |
+| OC002 | Single-select group: zero/one/two distinct choices according to required mode | R T2 | P0 |
+| OC003 | Repeatable option quantity vs distinct option count: verify contract independently | D T2 UE5 | P0 |
+| OC004 | Parent quantity >1: modifier count per unit versus total line count | D T2 UE5 | P0 |
+| OC005 | Same modifier reused under distinct groups: validate by full path | D T2 UE5 | P0 |
+| OC006 | Child modifier without selected parent; wrong ancestor; missing nested required group | D T2 UE5 | P0 |
+| OC007 | Nested constraints apply independently to each selected parent instance | D T2 UE5 | P0 |
+| OC008 | Default included initially and explicitly removable when allowed | F T2 | P0 |
+| OC009 | Removing default may violate minimum; validate final selection rather than initial defaults | D T2 | P0 |
+| OC010 | Change size or variant: revalidate retained modifiers; no silent invalid option | D T2 UE5 | P0 |
+| OC011 | Combo required component missing, excess component, invalid replacement or size | D UE3 UE5 | P0 |
+| OC012 | Merge only equivalent lines per contract; preserve notes and modifier trees | D UE7 T5 | P0 |
+| OC013 | Split/merge quantity conserves intended selected configuration | D UE7 T5 | P0 |
+| OC014 | Reject foreign store/menu/group/item identity even when ID exists elsewhere | D T3 T6 | P0 |
+| OC015 | Quantity zero/negative/fractional/overflow and per-product limits | D T2 S3 | P0 |
+| OC016 | Open/size/sequence pricing and default option price rules | F T1 T2 | P0 |
+| OC017 | Recalculate total on quantity/size/option replacement and deletion | D T2 S5 | P0 |
+| OC018 | Recalculate make time on quantity/category additions and removal | D FT7 | P0 |
+| OC019 | Change requested time: revalidate every existing line, not only newly added line | D FT13 DD2 | P0 |
+| OC020 | Change delivery/pickup or address: revalidate available times, prices and composition | D DD2 FT11 | P0 |
+| OC021 | Hidden or sold-out item/option cannot be injected directly where contract disallows | D T2 DD2 | P0 |
+| OC022 | Invalid payload via direct API must not bypass business validation | D SH2 DD2 | P0 |
+
+### Calendar, service hours and ordering policy
+
+| ID | Coverage target | Evidence | Priority |
+| --- | --- | --- | --- |
+| FT001 | Separate restaurant open hours from online order acceptance hours | F FT2 FT1 | P0 |
+| FT002 | Separate pickup, delivery and other configured service schedules | F FT2 FT4 | P0 |
+| FT003 | Weekly schedule with per-date overrides | F FT2 | P0 |
+| FT004 | Fully closed day; empty schedule; unconfigured vs explicitly closed | D FT2 | P0 |
+| FT005 | Special closure/holiday overrides ordinary opening | D FT2 | P0 |
+| FT006 | Special extended opening; precedence when multiple overrides overlap | D FT2 | P0 |
+| FT007 | Multiple daily service windows; reject or skip lunch break | D FT2 | P0 |
+| FT008 | Overnight interval 18:00–02:00 belongs to correct local date | D FT1 FT2 | P0 |
+| FT009 | Adjacent/overlapping windows: no duplicate time slots; gaps preserved | D FT1 FT2 | P0 |
+| FT010 | Opening and closing boundaries at one clock tick before, equal and after | D FT2 | P0 |
+| FT011 | Store-local time zone used rather than client or server time zone | D FT2 | P0 |
+| FT012 | DST skipped hour: no nonexistent instants; repeated hour disambiguated | D FT2 | P0 |
+| FT013 | Month/year rollover, leap day and weekday after midnight | D FT2 | P0 |
+| FT014 | Accept-until-close vs preparation-time cutoff configuration | F FT2 | P0 |
+| FT015 | Evaluate last order cutoff boundary separately from fulfillment closing | D FT2 | P0 |
+| FT016 | ASAP, same-day and advance-order settings evaluated independently | F FT4 FT5 | P0 |
+| FT017 | Outside-hours preordering enabled vs disabled; do not equate closed with unavailable | F FT5 | P0 |
+| FT018 | Require explicit scheduled slot when configured | F FT5 | P0 |
+| FT019 | Same-day cutoff may move earliest date to tomorrow | F FT5 | P0 |
+| FT020 | Tomorrow closed after cutoff: search next eligible day within horizon | D FT4 FT5 | P0 |
+| FT021 | Location-specific setting overrides default; isolate other locations | F FT4 FT5 | P0 |
+| FT022 | Paused or exceptional unavailable period overrides base availability | D FT2 FT4 | P0 |
+| FT023 | All fulfillment options unavailable: explicit empty result | D FT2 FT4 | P0 |
+
+### ASAP calculation and preparation
+
+| ID | Coverage target | Evidence | Priority |
+| --- | --- | --- | --- |
+| AT001 | Toast ASAP when promised time omitted; scheduled request when present | R FT3 | P0 |
+| AT002 | Mode-specific quote plus active delay | F FT1 | P0 |
+| AT003 | Where allowed, before-open wait includes time until applicable service starts | R FT1 | P0 |
+| AT004 | ASAP when closed: explicit reject vs next-opening quote policy | D FT1 FT5 | P0 |
+| AT005 | ASAP just before close when preparation finishes after close | D FT1 FT2 | P0 |
+| AT006 | Exact cutoff boundary and rounding before/after cutoff | D FT1 FT2 | P0 |
+| AT007 | Preparation duration crosses a service gap: prohibit, defer or allow according to policy | D FT1 FT2 | P0 |
+| AT008 | Preparation longer than entire service window; no infinite search | D FT1 FT2 | P0 |
+| AT009 | Fixed quote time independent of order size | F FT6 | P0 |
+| AT010 | Estimated make time derived from category and quantity | F FT7 | P0 |
+| AT011 | Quantity 1, 5, 6 and large order extrapolation; equal calibration values | D FT7 | P0 |
+| AT012 | Multi-category calculation uses largest category estimate plus configured/documented uplift | F FT7 | P0 |
+| AT013 | Tie between categories, order of lines, repeated category and rounding | D FT7 | P0 |
+| AT014 | Temporary lead-time extension affects estimates while applicable | F FT10 | P0 |
+| AT015 | Extension start/end boundary; extension not leaked to other stores or dates | D FT10 | P0 |
+| AT016 | Delay increase/decrease between quote and submission | D FT1 FT10 | P0 |
+| AT017 | Pickup-ready vs customer delivery ETA; do not double-count transit | D FT1 FT16 | P0 |
+| AT018 | ASAP result agrees with earliest feasible option under same snapshot and policy | D FT1 FT11 | P0 |
+| AT019 | If no feasible immediate capacity: wait/alternate slot/reject as configured | D FT1 FT9 | P0 |
+| AT020 | Estimate computed from authoritative clock; reject negative or malformed duration | D FT1 | P0 |
+
+### Custom time, scheduled slots and availability
+
+| ID | Coverage target | Evidence | Priority |
+| --- | --- | --- | --- |
+| ST001 | Slot length and selection interval can be different policy concepts | F FT4 FT5 | P0 |
+| ST002 | Minimum advance duration excludes too-early slots | F FT4 | P0 |
+| ST003 | Maximum booking horizon by configured future days | F FT4 FT2 | P0 |
+| ST004 | Past, now, min lead minus tick, exact min, min plus tick | D FT4 | P0 |
+| ST005 | Max horizon minus tick, exact boundary, plus tick; calendar vs rolling semantics | D FT4 | P0 |
+| ST006 | First slot grid alignment: opening-relative vs fixed clock grid per contract | D FT4 FT11 | P0 |
+| ST007 | Last partial slot and exact closing; full-window vs point eligibility | D FT4 FT11 | P0 |
+| ST008 | Slot start/end semantics; overlap, duplicates and stable sort | D FT4 FT11 | P0 |
+| ST009 | Wix date slot list latest-first and address-dependent delivery eligibility | R FT11 | P0 |
+| ST010 | First available slot calculated per menu where supported | F FT12 | P0 |
+| ST011 | Menu eligibility at scheduled pickup time, not merely order creation time | R FT13 | P0 |
+| ST012 | Breakfast ends before lunch begins: cart of both may have no common time | D FT13 | P0 |
+| ST013 | Menu/section/item/modifier effective schedules intersect per actual local rule | D FT13 | P0 |
+| ST014 | Item available now but not at selected future time; inverse case | D FT13 FT1 | P0 |
+| ST015 | Item window starts/ends during preparation; fulfillment vs preparation policy | D FT13 FT1 | P0 |
+| ST016 | Restaurant open but menu unavailable; menu open but restaurant closed | D FT2 FT13 | P0 |
+| ST017 | Same-day later, next-day, several days ahead and outside horizon | D FT4 FT13 | P0 |
+| ST018 | ASAP disabled but custom enabled, and inverse; both disabled | D FT4 FT5 | P0 |
+| ST019 | First slot equals first chronological candidate from date range under same scope | D FT11 FT12 | P0 |
+| ST020 | Empty date result consistent with no available slots for that date | D FT11 FT12 | P0 |
+| ST021 | Change address inside/outside delivery zone; pickup unaffected unless configured | D FT11 | P0 |
+| ST022 | Pickup time vs delivery time; validate ordering of windows and feasible transit | D FT16 | P0 |
+| ST023 | Requested handoff, preparation/fire time and creation time distinct | D FT3 FT14 | P0 |
+| ST024 | Toast future order uses promisedDate; openedDate matching is recommended for business date | R FT3 | P0 |
+| ST025 | API permits/normalizes or rejects missing, contradictory or past scheduled timestamps | D FT3 | P0 |
+| ST026 | Order selected in window becomes invalid after schedule change; no silent substitution | D FT4 FT13 | P0 |
+
+### Capacity and slot contention
+
+| ID | Coverage target | Evidence | Priority |
+| --- | --- | --- | --- |
+| CP001 | Separate quantity-of-orders capacity from sum-of-make-time capacity | F FT8 FT15 | P0 |
+| CP002 | Olo fixed 15-minute capacity bucket and per-store weekday configuration | F FT8 | P0 |
+| CP003 | Capacity just below/equal/above threshold; crossing order policy explicitly verified | D FT8 | P0 |
+| CP004 | Olo may admit an order that crosses threshold then close the bucket | F FT8 | P0 |
+| CP005 | Full slot: ASAP rejection or next feasible time depending on configured strategy | F FT8 FT9 | P0 |
+| CP006 | Scheduled request for full slot rejected; alternative may be chosen | F FT8 FT9 | P0 |
+| CP007 | In-progress capacity applies over entire preparation interval | F FT9 | P0 |
+| CP008 | Maximum allowed total ASAP lead time | F FT9 | P0 |
+| CP009 | Scheduled and ASAP orders compete for overlapping preparation capacity | D FT9 | P0 |
+| CP010 | Two concurrent checkouts for final capacity follow reservation policy | D FT8 FT9 | P0 |
+| CP011 | Cancellation/expiration/failure releases reservation where promised | D FT8 FT9 | P0 |
+| CP012 | Retry does not consume capacity twice; distinguish quote vs reservation | D FT8 FT9 | P0 |
+| CP013 | Change quantity/custom time after quote: recalculate capacity consumption | D FT8 FT9 | P0 |
+| CP014 | Next bucket full or closed; search beyond it only within allowed horizon | D FT8 FT9 | P0 |
+| CP015 | Capacity reduction between quote and submit; no false successful reservation | D FT8 FT9 | P0 |
+
+### Order validation and checkout coherence
+
+| ID | Coverage target | Evidence | Priority |
+| --- | --- | --- | --- |
+| OV001 | Run applicable store/cart validation and report actionable errors | R DD2 | P0 |
+| OV002 | Invalid requested time produces specific time-related failure | F DD2 | P0 |
+| OV003 | DoorDash revalidates stale checkout; same cart identifier retained | R DD2 | P0 |
+| OV004 | Revalidate exactly at local TTL boundary; distinguish expiration and transient error | D DD2 | P0 |
+| OV005 | Check selected time after menu availability changes | D DD2 FT13 | P0 |
+| OV006 | Check selected time after opening/closure/override changes | D DD2 FT2 | P0 |
+| OV007 | Check ASAP after time advances beyond latest order cutoff | D DD2 FT1 | P0 |
+| OV008 | Check slot after concurrent capacity consumption | D DD2 FT9 | P0 |
+| OV009 | Check time after cart composition or quantity changes | D DD2 FT7 | P0 |
+| OV010 | Submit direct forged/custom time that never appeared in available slots | D DD2 SH2 | P0 |
+| OV011 | Submit stale quote, another cart's quote or quote for different mode/store/address | D DD2 SH2 | P0 |
+| OV012 | Validate all errors according to local aggregation or fail-fast policy | D DD2 SH2 | P0 |
+| OV013 | Validation success is not proof of submit success after a state change | D DD2 SH2 | P0 |
+| OV014 | Timeout policy fail-open/fail-closed must match local explicit contract | D DD2 | P0 |
+| OV015 | Do not silently transform rejected custom time into ASAP | D DD2 FT3 | P0 |
+| OV016 | ASAP time drift: recalculate or preserve quote per documented policy | D DD2 FT1 | P0 |
+| OV017 | Rejected submission creates no partial order or leaked reservation | D DD2 SH2 | P0 |
+| OV018 | Identical input and same effective clock/config/state yield deterministic validation | D DD2 SH2 | P0 |
+| OV019 | Validate order fields against selected handoff time, not server receive time | D DD2 FT13 | P0 |
+| OV020 | Returned next available option is itself valid when evaluated under same snapshot | D DD2 FT11 | P0 |
+
+### Temporal reference model (illustrative, not a vendor algorithm)
+
+Keep four time axes distinct:
+
+- (t_order): customer submission/validation instant.
+- (t_start): earliest feasible preparation start.
+- (t_ready): pickup/handoff time at restaurant.
+- (t_delivery): delivery to customer (if relevant).
+
+Represent all instants unambiguously; resolve weekly schedules in the
+restaurant's IANA time zone. Separate acceptance, preparation, pickup,
+delivery and menu-eligibility calendars. Define interval inclusivity for each.
+
+For a simple policy with no advance preparation, no gaps, no capacity delay
+and a fixed 30-minute make time, readiness is preparation start + 30 minutes.
+For actual systems calculate the earliest feasible candidate subject to
+all applicable constraints, not simply now + lead time.
+
+A scheduled candidate must satisfy the local acceptance policy at submission,
+booking horizon, preparation feasibility, menu/fulfillment calendars, slot
+grid, capacity, address and order composition constraints. A delivery promise
+may also require transit time; do not add it twice if included in the quote.
+
+### Deterministic example fixture
+
+Synthetic policy, not a claim about a named vendor. All times local; fixed
+clock; pickup only. Restaurant and fulfillment windows 10:00–14:00,
+17:00–22:00. Prep must fit wholly within one window. Handoff at exactly closing
+is allowed. Custom grid every 15 minutes aligned to the clock. Lead time 30
+minutes, no prep before opening, same-day and future ordering allowed.
+ASAP outside open hours is rejected in variant A, deferred to the next
+eligible opening in variant B. For custom orders outside hours, advance
+acceptance is enabled in this fixture. Unlimited capacity unless noted.
+
+| ID | Now | Request | Expected under fixture |
+| --- | --- | --- | --- |
+| EX01 | 09:59 | ASAP | A reject; B 10:30 |
+| EX02 | 10:00 | ASAP | 10:30 |
+| EX03 | 10:01 | ASAP | 10:31; no custom grid applied to ASAP |
+| EX04 | 10:01 | first custom | 10:45 |
+| EX05 | 13:29 | ASAP | 13:59 |
+| EX06 | 13:30 | ASAP | 14:00 |
+| EX07 | 13:31 | ASAP | A reject or B 17:30 under no-fit extension below |
+| EX08 | 14:00 | ASAP | A reject; B 17:30 |
+| EX09 | 16:59 | ASAP | A reject; B 17:30 |
+| EX10 | 17:00 | ASAP | 17:30 |
+| EX11 | 21:30 | ASAP | 22:00 |
+| EX12 | 21:31 | ASAP | A reject or B next eligible opening + 30 min |
+| EX13 | 09:00 | custom 10:00 | reject; prep cannot start before 10:00 |
+| EX14 | 09:00 | custom 10:30 | valid |
+| EX15 | 12:00 | custom 15:00 | reject; gap |
+| EX16 | 12:00 | custom 17:00 | reject; prep cannot start during gap |
+| EX17 | 12:00 | custom 17:30 | valid |
+| EX18 | 12:00 | custom 22:00 | valid |
+| EX19 | 12:00 | custom 22:15 | reject |
+| EX20 | 12:00 | custom 12:15 | reject; min prep not met |
+| EX21 | 12:00 | custom 12:30 | valid |
+| EX22 | 12:00 | custom 12:31 | reject; off-grid |
+| EX23 | 12:00 | custom tomorrow 10:30 | valid if tomorrow has same hours |
+| EX24 | 09:00 | custom 10:30, breakfast only until 10:15 | reject |
+| EX25 | 12:00 | custom 12:30, cart grows prep to 45 min | reject on revalidation |
+
+For EX07/EX12, the fixture additionally defines variant B to search future
+windows when the current one cannot fit preparation, while A rejects. The
+two variants are separate policy configurations, not nondeterministic answers.
+
+Extend fixture variants with a closed next day, holiday override, overnight
+window, timezone offset change, pickup/delivery mismatch, limited capacity,
+same-day cutoff and both inclusive/exclusive closing policies. Test boundaries
+with the smallest supported clock unit, not only minute examples.
+
+### Local policy decision table before automation
+
+| Decision | Alternatives to confirm from local requirements |
+| --- | --- |
+| Closed now | No ordering; preorders only; ASAP rolls forward |
+| Closing | Accept until close; cutoff before close; handoff after close allowed |
+| Lead time | Fixed; quantity/category based; dynamic; includes/excludes transit |
+| Preparation gaps | Must be continuous; work across gaps; special prep calendar |
+| Scheduled horizon | Calendar days; rolling duration; inclusive/exclusive final instant |
+| Slot definition | Point; start/end window; anchored grid; arbitrary time |
+| Menu timing | Handoff; prep start; entire preparation window; creation time |
+| Capacity | No reservation; held quote; atomic checkout reservation; soft/hard limit |
+| Time drift | Preserve quote; reprice/requote; reject; explicit customer confirmation |
+| Validation | Fail-fast vs aggregate; timeout policy; quote lifetime and binding |
+
+No local product specification was inspected; all illustrative oracles depend
+on these decisions. Use an injectable clock, independent reference oracle,
+and explicit snapshots of menu, schedule and capacity. Exercise read/quote,
+validate and submit under identical snapshots, then change one condition.
+Do not use the production time calculator as the only oracle for itself.
 
 ## Deferred track — menu synchronization and replication
 
