@@ -72,7 +72,6 @@ necessarily a single test.
 | SH6 | Shopify estimated total fields | [CartCost, 2026-07](https://shopify.dev/docs/api/storefront/2026-07/objects/CartCost) |
 | G1 | Grab official SDK, API surface only | [GrabFood Java SDK](https://github.com/grab/grabfood-api-sdk-java) |
 | O1 | Olo official integration capability overview, not full contract | [OloCloud](https://olosupport.zendesk.com/hc/en-us/articles/115005674526-What-is-OloCloud) |
-
 | FT1 | Toast wait-time calculation | [Calculating order wait time](https://doc.toasttab.com/doc/devguide/calculatingOrderWaitTime.html) |
 | FT2 | Toast schedule, exceptions and cutoff modes | [Online ordering schedules](https://doc.toasttab.com/doc/devguide/apiGettingOnlineOrderingSchedules.html) |
 | FT3 | Toast scheduled order timestamps | [Scheduling future orders](https://doc.toasttab.com/doc/devguide/orders_api_future_orders.html) |
@@ -89,7 +88,6 @@ necessarily a single test.
 | FT14 | DoorDash scheduled order dispatch | [Orders FAQ](https://developer.doordash.com/en-US/docs/marketplace/faq/order/) |
 | FT15 | Olo count-based slot capacity | [Orders per window](https://olosupport.zendesk.com/hc/en-us/articles/360039750371-Orders-Per-Window-Throttling-Strategy) |
 | FT16 | Uber Direct pickup and delivery windows | [Delivery windows](https://developer.uber.com/docs/deliveries/guides/delivery-window) |
-
 | OT1 | Olo throttling strategy overview | [Official documentation](https://olosupport.zendesk.com/hc/en-us/articles/115002752386-Order-Throttling-Strategies-Overview) |
 | OT2 | Olo ASAP overflow feature | [Official documentation](https://olosupport.zendesk.com/hc/en-us/articles/360051887552-ASAP-Order-Throttling) |
 | OT3 | Deliverect dynamic, scheduled and order-level throttling | [Official documentation](https://help.deliverect.com/en/articles/14622721-configure-order-throttling) |
@@ -717,6 +715,36 @@ Suggested coverage reporting: separate TH, KP and DT feature applicability,
 then report combined TV scenarios. Existing CP/AT/ST/OV entries remain as
 parent or overlapping targets. Do not use the combined row count as the number
 of independent requirements.
+
+### Strategy-specific numerical oracle fixtures
+
+These fixtures isolate the strategy from the combined TX cases. The numeric
+configurations are synthetic; the named vendor rules are scoped to the cited
+documentation, not a universal product contract.
+
+| ID | Strategy and input | Expected |
+| --- | --- | --- |
+| SX01 | Fixed 20-min quote; quantity 1 then 10 | Both 20 min under fixed strategy (FT6) |
+| SX02 | Olo estimated make time: one item 15 min, five 35 min; quantity 1 | 15 min (FT7) |
+| SX03 | Same calibration; quantity 5 | 35 min |
+| SX04 | Same calibration; quantity 12 | 70 min |
+| SX05 | Olo two categories with estimates 40 and 20 min | 42 min using 5% uplift (FT7) |
+| SX06 | Olo category estimate 37 min plus one category | 38 min after rounding down (FT7) |
+| SX07 | Synthetic hard cap 5 orders per fixed bucket; four reservations | One more accepted; following order unavailable in bucket |
+| SX08 | Synthetic hard weighted cap 60 make-minutes; consumed 45; candidate 15 | Accepted; remaining 0 |
+| SX09 | Same hard weighted cap and consumed load; candidate 16 | Rejected; contrast soft crossing policy |
+| SX10 | Synthetic soft crossing cap 60; consumed 45; candidate 16 | Accepted if crossing policy allows; subsequent admission blocked |
+| SX11 | Synthetic rolling 15-min count cap 2; orders at 12:00 and 12:10; evaluate 12:15 | With window (now-15m, now], 12:00 ages out; one free |
+| SX12 | Same rolling cap at 12:14:59 | Both counted; no free capacity |
+| SX13 | Synthetic in-progress cap 2; active intervals 12:00–12:20 and 12:10–12:30; now 12:15; K=15 | Earliest prep 12:20 if no later conflicts; ready 12:35 |
+| SX14 | Synthetic overflow cap 30 min; next feasible option exactly 30 min beyond baseline | Accepted if cap inclusive |
+| SX15 | Same overflow cap; next feasible option 31 min beyond baseline | Unavailable as ASAP |
+| SX16 | Synthetic independent dynamic extension +10 and busy delay +5, base prep 20 | 35 min if additive; assert configured composition, not universal addition |
+
+For the soft-cap case the exact rule for an empty bucket and oversized order,
+threshold comparison and load release must be specified locally. Fixed-bucket
+load, rolling order history and interval reservations are different data models;
+do not implement one generic counter as the independent oracle for all three.
 
 ## Deferred track — menu synchronization and replication
 
