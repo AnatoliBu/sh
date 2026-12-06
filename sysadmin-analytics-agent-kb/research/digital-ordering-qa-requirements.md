@@ -5,6 +5,9 @@ Checked: 2026-12-06. Status: research / candidate requirements, not an adopted p
 Scope: restaurant/QSR ordering, menu/catalog, cart, pricing, order lifecycle,
 POS integration and distributed consistency. Payment processing is excluded
 except for the boundary between checkout and order creation/cancellation.
+Menu synchronization is a separate deferred track; its obligations are retained
+but are not part of the default business-coverage audit. Focus expansion on
+menu semantics, cart validation/pricing, and the order lifecycle.
 
 ## How to use
 
@@ -15,7 +18,9 @@ necessarily a single test.
 - **R**: documented vendor requirement or contractual behavior in the cited scope.
 - **F**: documented feature or recommendation, conditional on product support.
 - **D**: proposed QA obligation derived from the feature/risk, not a vendor mandate.
-- **P0/P1/P2**: suggested audit priority, not a vendor priority.
+- **P0/P1/P2**: suggested priority within an applicable track, not a vendor priority.
+- Deferred tracks are opt-in even when their internal risk priority is P0.
+  Do not include them in default coverage denominators.
 - Treat vendor-specific rules as examples, never as the expected result for a
   different product. Obtain the local contract before creating assertions.
 - A source may document the consumer, middleware or POS side of a contract;
@@ -72,18 +77,14 @@ Official developer contracts are primary evidence of their own platforms.
 Vendor SDK operation names demonstrate supported surfaces but not complete
 business semantics. Olo and Grab remain lower-detail leads.
 
-## Menu and catalog
+## Menu and catalog — business semantics
+
+Publication and replication obligations are in the deferred track below.
+Keep effective availability, channel-specific selection, pricing and modifier
+constraints in scope regardless of how menu data reaches the ordering service.
 
 | ID | Coverage target | Evidence | Priority |
 | --- | --- | --- | --- |
-| M001 | Initial publication of a complete menu; verify downstream representation | R DD1, W1 | P0 |
-| M002 | Update published item content without losing unaffected entries | R DD1; D preservation | P0 |
-| M003 | Full replacement semantics, including removal of omitted objects | R W1, UE4 | P0 |
-| M004 | Pull initial and refreshed menu | R DD1 | P0 |
-| M005 | Async publication result and actionable rejection details | R DD1 | P0 |
-| M006 | Track menu synchronization status independently of submission | F G1 | P1 |
-| M007 | Remove and restore item/option through configured mechanism | R DD1 | P0 |
-| M008 | Disable and re-enable whole menu | R DD1 | P0 |
 | M009 | Category membership required for customer visibility | R W1 | P0 |
 | M010 | Item belongs to the requested group when submitted | R T3 | P0 |
 | M011 | Map store-specific and multi-location identities | F T6, UE3 | P0 |
@@ -92,7 +93,6 @@ business semantics. Olo and Grab remain lower-detail leads.
 | M014 | Historical catalog version resolves original item data | F S2 | P0 |
 | M015 | Regular opening schedule | R DD1 | P0 |
 | M016 | Exceptional/holiday schedule overrides regular schedule | R DD1 | P0 |
-| M017 | Item image update reaches display; allow documented processing delay | R DD1; F UE3 | P2 |
 | M018 | Restricted-product flag propagated | R DD1 | P1 |
 | M019 | Nutritional information and dietary labels | F DD1 | P2 |
 | M020 | Separate pickup and delivery price | R DD1 | P0 |
@@ -100,10 +100,7 @@ business semantics. Olo and Grab remain lower-detail leads.
 | M022 | Temporary item availability change, distinct from permanent deletion | R DD1, W1 | P0 |
 | M023 | Temporary option availability change | R DD1, W1 | P0 |
 | M024 | Temporarily disable and restore ordering at a store | R DD1, UE1 | P0 |
-| M025 | Polling reconciles missed availability events | R DD1; F T1 | P0 |
 | M026 | Stock check at submission, not merely at menu load | R T1 | P0 |
-| M027 | Update price independently of full menu | R W1 | P0 |
-| M028 | Apply option price changes independently | R W1 | P0 |
 | M029 | Shared option group referenced by several items | F W1 | P1 |
 | M030 | Invalid or cyclic hierarchy cannot hang traversal | F T1; D test | P0 |
 | M031 | Menu minimum modifier selections | R T2, UE4 | P0 |
@@ -118,9 +115,6 @@ business semantics. Olo and Grab remain lower-detail leads.
 | M040 | Correctly advertise instruction support at item/order level | R UE1 | P0 |
 | M041 | Menu tax category and applicable store tax area | R UE1 | P0 |
 | M042 | Preserve visibility and price rules per store/channel | D W1, DD5 | P0 |
-| M043 | Real-time updates and daily refresh capability | R DD1 | P1 |
-| M044 | Configuration removal detected by integration | F T1 | P1 |
-| M045 | Stale menu data is detected and refreshed | F T1, W1 | P0 |
 
 ## Cart and checkout
 
@@ -245,15 +239,6 @@ implementation or an exact consistency guarantee.
 
 | ID | Coverage target | Evidence | Priority |
 | --- | --- | --- | --- |
-| X001 | Published menu revision corresponds to coherent payload | D W1, S2 | P0 |
-| X002 | Reader sees complete previous or complete new menu, not mixed revision, if atomic publication promised | D W1 | P0 |
-| X003 | Late old menu update cannot roll back newer committed state | D W1, S4 | P0 |
-| X004 | Concurrent item patch and full-menu publish resolve according to conflict policy | D W1, DD3 | P0 |
-| X005 | Menu update success but lost invalidation; recovery by reconciliation | D DD1, T1 | P0 |
-| X006 | Revision/payload cache mismatch and cache rebuild after source recovery | D W1, S2 | P0 |
-| X007 | Duplicate menu/stock events cause no extra side effects | D DD1, W1 | P0 |
-| X008 | Out-of-order stock events converge to intended current state | D DD1, W1 | P0 |
-| X009 | Failed publication does not replace last valid published menu | D DD1 | P0 |
 | X010 | Store or tenant scope enforced in menu/cart/order lookup and update | D UE3, T6, SH1 | P0 |
 | X011 | Lost order webhook recovered through documented reconciliation path | D UE8, W4 | P0 |
 | X012 | Duplicate order event does not create duplicate order or kitchen ticket | D UE2, S4 | P0 |
@@ -267,9 +252,44 @@ implementation or an exact consistency guarantee.
 | X020 | Concurrent coupon limit consumption respects permitted count | D SH3 | P0 |
 | X021 | Invalid nested structures and large/deep payloads fail safely | D T1, UE5 | P1 |
 | X022 | Correlation across menu publication, cart validation and order injection | D DD1, DD2 | P1 |
-| X023 | Cross-channel stale data and refresh delay bounded by local SLO | D DD5, W1 | P1 |
 | X024 | Replaying an event with same ID but changed content follows defined conflict policy | D S4, UE8 | P0 |
 | X025 | API evolution preserves old consumers or versioned compatibility | D UE1 | P1 |
+
+## Deferred track — menu synchronization and replication
+
+Keep this track separate from functional menu/cart/order coverage. Do not
+expand it by default. Original IDs and within-track risk priorities are
+preserved for future traceability. This includes publication, push/pull,
+propagation, cache/revision coherence and synchronization recovery; it does not
+exclude checkout revalidation or tests of effective menu business rules.
+
+| ID | Coverage target | Evidence | Priority |
+| --- | --- | --- | --- |
+| M001 | Initial publication of a complete menu; verify downstream representation | R DD1, W1 | P0 |
+| M002 | Update published item content without losing unaffected entries | R DD1; D preservation | P0 |
+| M003 | Full replacement semantics, including removal of omitted objects | R W1, UE4 | P0 |
+| M004 | Pull initial and refreshed menu | R DD1 | P0 |
+| M005 | Async publication result and actionable rejection details | R DD1 | P0 |
+| M006 | Track menu synchronization status independently of submission | F G1 | P1 |
+| M007 | Remove and restore item/option through configured mechanism | R DD1 | P0 |
+| M008 | Disable and re-enable whole menu | R DD1 | P0 |
+| M017 | Item image update reaches display; allow documented processing delay | R DD1; F UE3 | P2 |
+| M025 | Polling reconciles missed availability events | R DD1; F T1 | P0 |
+| M027 | Update price independently of full menu | R W1 | P0 |
+| M028 | Apply option price changes independently | R W1 | P0 |
+| M043 | Real-time updates and daily refresh capability | R DD1 | P1 |
+| M044 | Configuration removal detected by integration | F T1 | P1 |
+| M045 | Stale menu data is detected and refreshed | F T1, W1 | P0 |
+| X001 | Published menu revision corresponds to coherent payload | D W1, S2 | P0 |
+| X002 | Reader sees complete previous or complete new menu, not mixed revision, if atomic publication promised | D W1 | P0 |
+| X003 | Late old menu update cannot roll back newer committed state | D W1, S4 | P0 |
+| X004 | Concurrent item patch and full-menu publish resolve according to conflict policy | D W1, DD3 | P0 |
+| X005 | Menu update success but lost invalidation; recovery by reconciliation | D DD1, T1 | P0 |
+| X006 | Revision/payload cache mismatch and cache rebuild after source recovery | D W1, S2 | P0 |
+| X007 | Duplicate menu/stock events cause no extra side effects | D DD1, W1 | P0 |
+| X008 | Out-of-order stock events converge to intended current state | D DD1, W1 | P0 |
+| X009 | Failed publication does not replace last valid published menu | D DD1 | P0 |
+| X023 | Cross-channel stale data and refresh delay bounded by local SLO | D DD5, W1 | P1 |
 
 ## Minimal payment boundary
 
@@ -288,6 +308,8 @@ No card security, processor-specific authorization/capture permutations,
 
 Do not use the number of rows as a percentage of tested requirements.
 A single row may need dozens of partitions; one test may cover several rows.
+Report main functional scope, deferred menu synchronization and minimal payment
+boundary separately. Do not count deferred rows as missing business coverage.
 
 | Technique | Useful coverage dimensions |
 | --- | --- |
