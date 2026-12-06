@@ -1,7 +1,7 @@
 # Agent KB CI Report
 
-Generated at: `2026-12-06T16:33:44Z`
-Git SHA: `cd8c118107b52043fb6bf77a4fcb394ca4e5226c`
+Generated at: `2026-12-06T16:50:23Z`
+Git SHA: `e9aba84dc26bc4024166d6f458b7a32b1f5d4851`
 Quartz engine: `AnatoliBu/quartz`
 Quartz branch: `agent-kb-v5`
 
@@ -379,9 +379,9 @@ Warning: content/video-color/tooling.md isn't yet tracked by git, dates will be 
 
 Warning: content/video-color/workflows/end-to-end-color-pipeline.md isn't yet tracked by git, dates will be inaccurate
 Parsed 165 Markdown files in 2s
-Filtered out 0 files in 216μs
+Filtered out 0 files in 163μs
 Emitting files
-Emitted 212 files to `public` in 473ms
+Emitted 212 files to `public` in 481ms
 Done processing 165 files in 3s
 
 ```
@@ -399,8 +399,10 @@ Output:
 ```text
 markdownlint-cli2 v0.18.1 (markdownlint v0.38.0)
 Finding: sysadmin-analytics-agent-kb/**/*.md plugins/**/*.md
-Linting: 309 file(s)
-Summary: 1 error(s)
+Linting: 310 file(s)
+Summary: 3 error(s)
+sysadmin-analytics-agent-kb/research/digital-ordering-agent/order-composition-contexts.md:138:1 MD004/ul-style Unordered list style [Expected: dash; Actual: plus]
+sysadmin-analytics-agent-kb/research/digital-ordering-agent/order-composition-contexts.md:138 MD032/blanks-around-lists Lists should be surrounded by blank lines [Context: "+ preparation increase + cutof..."]
 sysadmin-analytics-agent-kb/research/digital-ordering-qa-requirements.md:542 MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]
 
 ```
