@@ -90,6 +90,19 @@ necessarily a single test.
 | FT15 | Olo count-based slot capacity | [Orders per window](https://olosupport.zendesk.com/hc/en-us/articles/360039750371-Orders-Per-Window-Throttling-Strategy) |
 | FT16 | Uber Direct pickup and delivery windows | [Delivery windows](https://developer.uber.com/docs/deliveries/guides/delivery-window) |
 
+| OT1 | Olo throttling strategy overview | [Official documentation](https://olosupport.zendesk.com/hc/en-us/articles/115002752386-Order-Throttling-Strategies-Overview) |
+| OT2 | Olo ASAP overflow feature | [Official documentation](https://olosupport.zendesk.com/hc/en-us/articles/360051887552-ASAP-Order-Throttling) |
+| OT3 | Deliverect dynamic, scheduled and order-level throttling | [Official documentation](https://help.deliverect.com/en/articles/14622721-configure-order-throttling) |
+| OT4 | Toast fire-time semantics | [Official documentation](https://doc.toasttab.com/doc/platformguide/adminFiringToastOnlineOrders.html) |
+| OT5 | Toast quote time strategies | [Official documentation](https://doc.toasttab.com/doc/platformguide/adminQuoteTimeStrategyOverview.html) |
+| OT6 | Toast preparation and delay data definitions | [Official documentation](https://doc.toasttab.com/openapi/restaurants/tag/Data-definitions/schema/PrepTimes/) |
+| OT7 | Toast order timestamp semantics | [Official documentation](https://doc.toasttab.com/doc/devguide/apiOrdersOrderObjectSummary.html) |
+| OT8 | Uber Direct quote and total duration semantics | [Official documentation](https://developer.uber.com/docs/deliveries/get-started) |
+| OT9 | Uber Direct time-specific delivery estimates | [Official documentation](https://developer.uber.com/docs/deliveries/direct/api/v1/post-eats-deliveries-estimates) |
+| OT10 | Olo dine-in throttling exception | [Official documentation](https://olosupport.zendesk.com/hc/en-us/articles/360050334652-How-to-Enable-Dine-In) |
+| OT11 | Toast preparation override in order price request | [Official documentation](https://doc.toasttab.com/openapi/orders/operation/pricesPost/) |
+| OT12 | Deliverect manual busy mode | [Official documentation](https://help.deliverect.com/en/articles/7978972-use-busy-mode-to-temporarily-delay-orders-or-close-a-location) |
+
 Official developer contracts are primary evidence of their own platforms.
 Vendor SDK operation names demonstrate supported surfaces but not complete
 business semantics. Olo and Grab remain lower-detail leads.
@@ -527,6 +540,183 @@ on these decisions. Use an injectable clock, independent reference oracle,
 and explicit snapshots of menu, schedule and capacity. Exercise read/quote,
 validate and submit under identical snapshots, then change one condition.
 Do not use the production time calculator as the only oracle for itself.
+
+
+## Priority feature tracks — throttling, kitchen preparation and delivery time
+
+These four tracks refine CP/AT/ST/OV rather than adding independent top-level
+requirements. Keep feature applicability separate; a restaurant can enable
+preparation-time calculation without throttling, and pickup does not require
+a delivery duration. The final time calculator composes the enabled policies.
+Vendor behaviors below are conditional examples, not local product contracts.
+
+### Order throttling — independent capacity and admission policy
+
+| ID | Coverage target | Evidence | Priority |
+| --- | --- | --- | --- |
+| TH001 | Feature disabled vs enabled; strategy selection; no accidental capacity limit when disabled | F FT8 FT9 FT15 OT1 | P0 |
+| TH002 | Rolling thresholds for orders, item count and monetary value; independently enabled | F OT3 | P0 |
+| TH003 | Multiple active dynamic thresholds: any threshold can trigger extension in Deliverect | F OT3 | P0 |
+| TH004 | Order total definition for value threshold: discounts, fees, tax, currency, refunds | D OT3 | P0 |
+| TH005 | Count quantity vs line count vs modifier units; distinguish applicable definition | D OT3 | P0 |
+| TH006 | Window anchor: fixed bucket vs sliding lookback vs preparation overlap; do not conflate | D FT8 FT15 OT3 | P0 |
+| TH007 | Rolling boundary: event at now-window minus tick, equal, plus tick; age-out restores capacity | D OT3 | P0 |
+| TH008 | Count cap N-1/N/N+1; define whether prospective order is included in check | D FT15 | P0 |
+| TH009 | Weighted load cap C-1/C/C+1; hard rejection vs soft threshold crossing | D FT8 | P0 |
+| TH010 | Overlap interval: start equal prior completion vs one tick earlier; capacity throughout prep | D FT9 | P0 |
+| TH011 | Later scheduled reservation can block earlier ASAP even if kitchen idle now | D FT9 | P0 |
+| TH012 | ASAP total lead-time cap, including wait; scheduled slot rejection when infeasible | F FT9 | P0 |
+| TH013 | ASAP overflow enabled only for supported strategy; search within configured overflow | F OT2 | P0 |
+| TH014 | Overflow limit boundary; multiple full buckets, service break, closed day, horizon exhaustion | D OT2 | P0 |
+| TH015 | Scheduled weekday/time windows with independent prep setting; outside windows baseline | F OT3 | P0 |
+| TH016 | Manual busy mode and automatic throttling independent; combined delay possible | F OT3 OT12 | P0 |
+| TH017 | Override activation/expiry/cancel while quote exists; next order uses correct effective setting | D OT3 OT12 | P0 |
+| TH018 | Capacity scope per restaurant, kitchen, channel and fulfillment mode; shared vs isolated pools | D FT9 OT3 | P0 |
+| TH019 | Dine-in exemption when configured by platform; do not universally exempt | F OT10 | P0 |
+| TH020 | Reservation lifecycle: quote/validate/submit/cancel/expire/fail/complete and exact-once release | D FT9 | P0 |
+| TH021 | Atomic competition for last capacity; retries and duplicate events cannot double-count | D FT9 | P0 |
+| TH022 | Custom reschedule moves reservation atomically or retains original on failure | D FT9 | P0 |
+| TH023 | Changing threshold below already committed load: no unauthorized cancellation or negative capacity | D FT9 OT3 | P0 |
+| TH024 | Capacity time basis: promised handoff bucket vs fire interval vs creation-time history | D FT8 FT9 | P0 |
+| TH025 | If throttling is already embedded in scheduled fire time, do not add it a second time | D FT9 OT4 | P0 |
+| TH026 | Strategy composition: sum/max/precedence and limits; detect conflicting simultaneous rules | D OT3 | P0 |
+
+### Kitchen preparation time — independent workload model
+
+| ID | Coverage target | Evidence | Priority |
+| --- | --- | --- | --- |
+| KP001 | Separate pickup and delivery preparation configuration; distinguish quote vs pure kitchen duration | F OT5 OT6 | P0 |
+| KP002 | Fixed/manual vs dynamic preparation strategy; no size effect under fixed strategy | F FT6 OT5 | P0 |
+| KP003 | Olo per-category make-time calibration at one and five items; marginal increment beyond one | F FT7 | P0 |
+| KP004 | Verify calibration points, interpolation, extrapolation, equal values and fractional rounding | D FT7 | P0 |
+| KP005 | Olo multi-category maximum estimate plus 5% per additional category, rounded down | F FT7 | P0 |
+| KP006 | Aggregation stable under line reorder and equivalent quantity split; distinguish category count | D FT7 | P0 |
+| KP007 | Order-level fixed, tiered or product-specific preparation extensions | F OT3 | P0 |
+| KP008 | Tier thresholds exact boundaries; multiple tiers, mixed items, variants and optional modifiers | D OT3 | P0 |
+| KP009 | Removal of slow item and quantity reduction triggers correct recomputation | D OT3 FT7 | P0 |
+| KP010 | Zero duration, missing category duration, invalid negative/overflow and explicit fallback | D FT7 OT5 | P0 |
+| KP011 | Temporary lead-time extension: existing placed orders unchanged under Olo rules | F FT10 | P0 |
+| KP012 | Scheduled Olo orders affected when handoff within extension; fire time moves earlier | F FT10 | P0 |
+| KP013 | Olo make-time bucket consumes base plus extension; ASAP overflow can additionally delay | F FT10 | P0 |
+| KP014 | Extension expiry boundary depends on relevant time axis (submission/handoff) | D FT10 | P0 |
+| KP015 | Explicit required prep duration can override default for scheduled Toast orders | F OT11 | P0 |
+| KP016 | Override permission, format, supported range, precedence and absence vs zero | D OT11 | P0 |
+| KP017 | Fire immediately with adjusted prep estimate vs defer fire; distinct operational behavior | F OT4 | P0 |
+| KP018 | Preserve distinction between creation, fire, preparation start, ready, promised and actual times | D OT4 OT7 | P0 |
+| KP019 | Entire prep interval fits kitchen calendar if continuous prep required; advance prep configurable | D FT2 FT7 | P0 |
+| KP020 | Menu availability evaluated at defined instant, independent of make-time calculation | D FT7 FT13 | P0 |
+| KP021 | Long order increases workload as well as its own lead time when configured | D FT7 FT9 | P0 |
+| KP022 | Same base prep under all paths: availability, cart quote, validation and order submission | D OT3 OT5 | P0 |
+
+### Delivery time — independent fulfillment feasibility
+
+| ID | Coverage target | Evidence | Priority |
+| --- | --- | --- | --- |
+| DT001 | Quote establishes address deliverability, fee and estimated timing | F OT8 | P0 |
+| DT002 | Distinguish pickup ETA, pure travel duration and end-to-end dropoff duration | D OT8 | P0 |
+| DT003 | Courier travel to restaurant may overlap kitchen prep; only residual wait after readiness is additive | D OT8 FT16 | P0 |
+| DT004 | Delivery duration source: fixed, zone/distance, provider estimate; fallback contract explicit | D OT8 | P0 |
+| DT005 | Address change within zone, outside zone, boundary and different store; recalculate delivery | D OT8 OT9 | P0 |
+| DT006 | Delivery estimate accepts specific ready-for-pickup timestamps; quote expiry currently 15 min in this API | F OT9 | P0 |
+| DT007 | Quote TTL minus tick, equal, plus tick; binding to store/address/pickup time/order data where required | D OT9 | P0 |
+| DT008 | Uber Direct pickup-ready/deadline and dropoff-ready/deadline constraints checked for applicable mode | R FT16 | P0 |
+| DT009 | Window minimum duration, chronological inequalities and lead/horizon limits at exact boundaries | D FT16 | P0 |
+| DT010 | Overlapping pickup/dropoff windows are not intrinsically invalid; actual trip feasibility required | D FT16 | P0 |
+| DT011 | Delivery crosses restaurant closing; independently evaluate pickup, kitchen and delivery calendars | D FT16 FT2 | P0 |
+| DT012 | Delivery crosses midnight/DST or service break; use elapsed duration and local calendar rules | D FT16 FT2 | P0 |
+| DT013 | Scheduled delivery backward calculation: customer handoff minus transit, then prep and applicable delay | D FT16 FT10 | P0 |
+| DT014 | Capacity evaluated at kitchen interval, not customer dropoff bucket unless explicitly defined | D FT16 FT9 | P0 |
+| DT015 | Courier unavailable, quote timeout, no service coverage or unreachable address; explicit error/fallback | D FT16 OT8 | P0 |
+| DT016 | Changed delivery estimate invalidates custom slot or changes ASAP; no silent substitution | D FT16 OT8 | P0 |
+| DT017 | Switch pickup to delivery and back: remove delivery-only time exactly once | D OT8 | P0 |
+| DT018 | No double-counting of delivery component when configured quote already includes it | D OT8 | P0 |
+| DT019 | Delivery-only service schedule and customer selected window; early/late delivery policy | D FT16 | P0 |
+| DT020 | Provider horizon shorter than restaurant booking horizon; effective intersection | D FT16 OT9 | P0 |
+| DT021 | Rounding at customer slot grid: apply correct phase; do not round each component without rule | D OT8 | P0 |
+| DT022 | Kitchen ready-time change propagates to delivery estimate and reservation validation | D FT16 OT8 | P0 |
+
+### Combined time calculation and validation
+
+| ID | Coverage target | Evidence | Priority |
+| --- | --- | --- | --- |
+| TV001 | Cross product ASAP/custom × pickup/delivery × throttling enabled/disabled × open/closed | D FT9 FT16 | P0 |
+| TV002 | Recompute after composition grows: longer prep can cross close, consume extra capacity and invalidate time | D FT9 FT7 | P0 |
+| TV003 | Valid delivery slot may map backward to impossible kitchen start; reject or find explicit alternative | D FT9 FT16 | P0 |
+| TV004 | Manual extension plus automatic queue delay plus delivery: disjoint components counted once | D FT9 FT10 | P0 |
+| TV005 | Scheduled order and ASAP competing for kitchen capacity when dropoff times differ | D FT9 FT16 | P0 |
+| TV006 | A slot returned by availability must validate under identical clock/config/load snapshot | D FT9 FT16 | P0 |
+| TV007 | Time/quote/load changes between availability, validate, submit; independently inject each change | D FT9 OT9 | P0 |
+| TV008 | Quote alone does not reserve capacity unless documented; distinguish read vs commit side effects | D FT9 OT9 | P0 |
+| TV009 | If custom time remains feasible after reduced duration, preserve promise unless customer requests change | D FT9 FT16 | P0 |
+| TV010 | Return distinct reasons: closed, lead too short, throttle full, delivery unavailable, expired quote | D FT9 FT16 | P0 |
+| TV011 | No feasible slot within horizon: explicit empty/unavailable, bounded search, no fabricated promise | D FT9 FT16 | P0 |
+| TV012 | Compare time oracle against all returned timestamps and persisted order fields, not just status | D FT9 FT16 | P0 |
+
+### Independent oracle and deterministic integration fixtures
+
+For a simplified sequential model, define:
+
+- K: pure kitchen preparation duration, including only configured prep extensions.
+- W: wait before starting preparation due to calendar/capacity.
+- D: residual time after food ready until customer handoff (delivery only).
+- t_start: earliest feasible kitchen start, found from calendar and capacity.
+- t_ready = t_start + K.
+- t_customer = t_ready + D.
+
+In this model W = t_start - t_order. Courier approach may happen concurrently
+with preparation. A provider's end-to-end estimate must be normalized rather
+than treated as pure D. If fire-delay and prep extension have different resource
+effects, model each separately; do not count the same delay twice.
+
+For custom delivery handoff H, a simple backward model computes ready = H - D
+and start = ready - K, then checks that start is reachable after submission,
+that the entire prep interval is eligible and that capacity is available.
+When the provider supplies delivery windows or variable travel time, feasibility
+must use those windows instead of assuming exact subtraction.
+
+Synthetic fixture: store/kitchen/pickup 10:00–14:00 and 17:00–22:00; delivery
+10:00–15:00 and 17:00–23:00. Prep is continuous inside one kitchen window;
+handoff at closing allowed. One concurrent kitchen order, half-open prep
+intervals; no hold on quote; atomic submit reservation. Base K=30 minutes,
+delivery D=20 minutes, customer custom grid 15 minutes, ASAP not rounded.
+Advance ordering enabled. ASAP searches later openings within a one-day
+horizon; a separate max-total-ASAP-limit policy can restrict it. No prep
+before order submission; no courier wait unless specified. No load unless noted.
+
+| ID | Clock and scenario | Expected result for fixture |
+| --- | --- | --- |
+| TX01 | 12:00 ASAP pickup, empty kitchen | start 12:00; ready 12:30 |
+| TX02 | 12:00 ASAP delivery, empty kitchen | start 12:00; ready 12:30; delivery 12:50 |
+| TX03 | 12:00 ASAP delivery, existing prep 11:50–12:20 | start 12:20; ready 12:50; delivery 13:10 |
+| TX04 | 12:00 custom delivery 13:00 | ready 12:40; start 12:10; valid |
+| TX05 | TX04 with occupied kitchen 12:00–12:20 | reject; required start 12:10 overlaps |
+| TX06 | 13:30 ASAP delivery | ready 14:00; delivered 14:20; valid |
+| TX07 | 13:31 ASAP delivery | next prep 17:00; ready 17:30; delivered 17:50 |
+| TX08 | 12:00 custom delivery 14:30 | ready 14:10; invalid kitchen calendar |
+| TX09 | 12:00 custom delivery 14:15 | ready 13:55; start 13:25; valid |
+| TX10 | TX09 with prep extension +15 | start 13:10; valid if capacity free |
+| TX11 | 12:00 ASAP delivery with K=45 and load until 12:20 | ready 13:05; delivery 13:25 |
+| TX12 | TX11 with maximum total ASAP lead 60 min | unavailable: 85 min exceeds limit |
+| TX13 | TX04 after delivery changes to 35 min | ready 12:25; start 11:55; invalid |
+| TX14 | TX04 after cart prep grows to 45 min | start 11:55; invalid |
+| TX15 | 12:00 ASAP with future prep reservation 12:15–12:45 | start 12:45; ready 13:15 |
+| TX16 | Two simultaneous TX01 submits, same snapshot | at most one reserves 12:00–12:30 |
+| TX17 | Cancel first reservation before second submits | second can reserve 12:00–12:30 if still feasible |
+| TX18 | 12:00 ASAP, provider total duration already 50 min including K | delivery 12:50; not 13:20 |
+| TX19 | 12:00 ASAP, courier arrives 12:40, transit 20 min | ready 12:30; delivery 13:00 |
+| TX20 | 12:00 ASAP, courier arrives 12:15, transit 20 min | ready 12:30; delivery 12:50 |
+
+TX06 assumes independent delivery hours; another product may prohibit delivery
+after restaurant closing. TX12 uses total customer lead time as the limit in
+this fixture; some platforms cap only kitchen lead time. TX18 assumes the
+provider estimate is feasible and already includes kitchen preparation.
+TX19/TX20 introduce explicit courier readiness. All these assumptions must be
+mapped to the local product before automating an expected result.
+
+Suggested coverage reporting: separate TH, KP and DT feature applicability,
+then report combined TV scenarios. Existing CP/AT/ST/OV entries remain as
+parent or overlapping targets. Do not use the combined row count as the number
+of independent requirements.
 
 ## Deferred track — menu synchronization and replication
 
