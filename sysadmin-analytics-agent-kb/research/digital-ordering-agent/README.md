@@ -8,11 +8,12 @@ belongs in this public repository.
 ## Inputs and reading order
 
 1. Read this file, [verified reference notes](reference-notes.md) and
-   [order composition object contexts](order-composition-contexts.md).
+   [order composition object contexts](order-composition-contexts.md), and
+   [tips and nominal-price gifts](tips-and-nominal-gifts.md).
 2. Load [machine-readable candidate catalog](coverage-catalog.json); filter by
    feature and scope. Use the [original research](../digital-ordering-qa-requirements.md)
    for context, source links and numerical examples. The JSON combines a snapshot of
-   that research with object-context candidates, not a product specification.
+   that research with feature extensions, not a product specification.
 3. Inspect the local repositories and platform. Use the
    [audit output schema](audit-result.schema.json) for portable results; adapt
    to the corporate platform's existing model instead of replacing it.
@@ -27,6 +28,8 @@ Do not maximize test counts. Default scope, in approximate priority order:
 | Feature | Catalog IDs | Audit focus |
 | --- | --- | --- |
 | Order composition | OG, MC, GF, GT, OC, M, C | Regular items, modifiers, combo references, item gifts and combo gifts |
+| Tips | TP | Percentage/fixed, eligibility, calculation, totals and validation |
+| Nominal-price gifts | GP | Zero or positive gift price, currency scale, fiscal policy and allocation |
 | Restaurant schedules | FT (three-digit IDs) | Acceptance, fulfillment, service types, exceptions, gaps, overnight |
 | ASAP | AT | Earliest feasible customer promise and failure behavior |
 | Custom time | ST | Same-day and future slots, horizon, grid and cutoffs |
@@ -100,6 +103,8 @@ scope, source file/symbol/line at commit, approved decision).
 | Delivery | Pure travel, residual wait, combined quote; source, TTL, mode/address scope |
 | Composition | Four object contexts, identity/parent paths, modifier cardinality, quantities and time eligibility |
 | Gifts | Item gift vs combo gift, entitlement, modifier/upgrade price and workload contribution |
+| Fiscal gift price | Zero/fixed/floor, minor vs major currency unit, per-unit vs combo allocation, approved market policy |
+| Tips | Presets/custom, calculation base, limits, rounding, recomputation, recipient and totals |
 | Revalidation | Quote validity, changes after quote, conflict policy, error semantics, side effects |
 
 Identify flag combinations, defaults, inheritance and overrides; unsupported
@@ -147,6 +152,8 @@ Required high-risk interaction families, when supported:
 - Kitchen prep changes after quantity/modifier/category change.
 - Same MenuItem across regular, combo, gift and gift-combo contexts; separate
   modifier selections, price, entitlement, physical load and availability.
+- Nominal-price item/combo gifts × quantity × modifiers × tax/discount policy;
+  percentage/fixed tips × gift price × threshold and total reconciliation.
 - Throttle threshold, bucket/rolling/interval edges, existing future reservations.
 - Delivery quote/address changes and cutoff crossing; no duplicated duration.
 - Same-day, tomorrow, several days, horizon boundary, midnight, DST.
@@ -215,8 +222,8 @@ Read this handoff, verified reference notes and catalog. Use available corporate
 repo and test-platform tools to reconstruct the supported ordering domain, map
 local rules to industry candidates, and inspect existing coverage at assertion
 and parameter level. Prioritize Order Composition, Order Validation, ASAP,
-Custom Time, schedules, Order Throttling, Kitchen Preparation and Delivery
-Time. Keep Menu Sync deferred and Payments minimal. Work read-only until you
+Custom Time, schedules, Order Throttling, Kitchen Preparation, Delivery
+Time, Tips and Nominal-price Gifts. Keep Menu Sync deferred and Payments minimal. Work read-only until you
 have an evidence-backed baseline and a scoped implementation plan. Then, where
 authorized, implement missing tests in the existing conventions, execute them
 and record before/after evidence. Do not assume vendor rules are ours. Report

@@ -71,7 +71,7 @@
         "properties": {
           "candidate_id": {
             "type": "string",
-            "pattern": "^(M|C|O|X|P|OC|FT|AT|ST|CP|OV|TH|KP|DT|TV|OG|MC|GF|GT)[0-9]{3}$"
+            "pattern": "^(M|C|O|X|P|OC|FT|AT|ST|CP|OV|TH|KP|DT|TV|OG|MC|GF|GT|TP|GP)[0-9]{3}$"
           },
           "applicability": {
             "enum": [

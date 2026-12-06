@@ -3,7 +3,7 @@
   "as_of": "2026-12-06",
   "source_commit": "ff70fd43d50b452771c845fa8f25c170935dd801",
   "source_path": "sysadmin-analytics-agent-kb/research/digital-ordering-qa-requirements.md",
-  "notice": "Candidate research, not local requirements. Original 388 rows are a snapshot of the source document at source_commit; additional object-context rows derive from order-composition-contexts.md. R/F/D are research classifications; verify applicability and evidence. Do not use row count as denominator.",
+  "notice": "Candidate research, not local requirements. Original 388 rows are a snapshot of the source document at source_commit; extension rows derive from files listed in extensions. R/F/D are research classifications; verify applicability and evidence. Do not use row count as denominator.",
   "sources": {
     "DD1": {
       "scope": "DoorDash partner certification, menu/availability/order",
@@ -384,6 +384,46 @@
       "scope": "Shopify promotion combination policy",
       "title": "Combining discounts",
       "url": "https://help.shopify.com/en/manual/discounts/discount-combinations"
+    },
+    "TP1": {
+      "scope": "Shopify online tip base, options, limits and refund",
+      "title": "Setting up tipping options for online orders",
+      "url": "https://help.shopify.com/en/manual/checkout-settings/tips"
+    },
+    "TP2": {
+      "scope": "Toast distinguishes voluntary tip from mandatory gratuity and service charge",
+      "title": "Service Charges Overview",
+      "url": "https://support.toasttab.com/en/article/Compliant-Service-Charges-Overview"
+    },
+    "TP3": {
+      "scope": "Toast configuration of tip presets and channels",
+      "title": "Set Up Tip Options",
+      "url": "https://support.toasttab.com/en/article/Setting-Up-Troubleshooting-Tip-Options-for-Online-Ordering"
+    },
+    "GP1": {
+      "scope": "Olo configurable promotional item price, distinct from free item offer",
+      "title": "Example Offers & Item Group",
+      "url": "https://olosupport.zendesk.com/hc/en-us/articles/46353410957083-Example-Offers-Item-Group"
+    },
+    "GP2": {
+      "scope": "Toast fixed total price for combo discount",
+      "title": "Working with order discounts",
+      "url": "https://doc.toasttab.com/doc/devguide/apiDiscountingOrders.html"
+    },
+    "GP3": {
+      "scope": "Toast pre-tax and post-tax discount policies",
+      "title": "Discount Items and Checks",
+      "url": "https://support.toasttab.com/en/article/Discounting-Items-and-Checks"
+    },
+    "GP4": {
+      "scope": "Russian fiscal receipt example and bonus discount guidance; not a universal gift price rule",
+      "title": "Information from FNS on receipt pricing with bonuses",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_484498/"
+    },
+    "GP5": {
+      "scope": "Secondary Russian fiscal operator guidance distinguishing promotional zero-price item from unconditional gift; verify current legal applicability",
+      "title": "Как правильно провести по кассе промо товар в подарок",
+      "url": "https://platformaofd.ru/articles/kak-pravilno-provesti-po-kasse-promo-tovar-v-podarok/"
     }
   },
   "candidates": [
@@ -5504,6 +5544,582 @@
         "FT9"
       ],
       "suggested_priority": "P0"
+    },
+    {
+      "id": "TP001",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Discover feature flag and availability per store, order channel, fulfillment and payment mode",
+      "evidence": "D TP1 TP3",
+      "source_ids": [
+        "TP1",
+        "TP3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP002",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Omitted/null, explicit zero, preset percentage and custom amount; local defaults and semantics",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP003",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Switch percentage to fixed or vice versa; edit/remove/reset; replace rather than accumulate",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP004",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Validate negative, malformed, excessive, fractional minor-unit amounts and currency mismatch",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP005",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Percentage and fixed amount limits: just below, equal, just above; simultaneous constraints",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP006",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Resolve percentage base: gross/net subtotal, discounts, tax, fees, delivery and mandatory gratuity",
+      "evidence": "D TP1 TP2",
+      "source_ids": [
+        "TP1",
+        "TP2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP007",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Tip base contribution of regular item, combo, item gift, combo gift, priced modifiers and nominal gift prices",
+      "evidence": "D TP1 GP1 GP2",
+      "source_ids": [
+        "TP1",
+        "GP1",
+        "GP2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP008",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Zero eligible subtotal, gift-only or fully discounted order: permitted tip modes and division by zero",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP009",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Rounding at currency precision and correct decimal/minor-unit conversion",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP010",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Quantity, product, modifier, combo and gift changes: percentage recompute vs fixed tip preservation per contract",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP011",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Change discount, gift price policy, tax, delivery fee or fulfillment; revalidate tip and total",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP012",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Change restaurant/channel or unsupported payment mode: preserve, reject or remove tip as specified",
+      "evidence": "D TP1 TP3",
+      "source_ids": [
+        "TP1",
+        "TP3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP013",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Voluntary tip versus mandatory gratuity, service charge and delivery fee: independent accounting and no duplicate charge",
+      "evidence": "D TP2",
+      "source_ids": [
+        "TP2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP014",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Restaurant/staff tip vs courier tip; distinct recipient and allocation if supported",
+      "evidence": "D TP2 DD1",
+      "source_ids": [
+        "TP2",
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP015",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Builder/price/validate/submit/retrieve/receipt preserve tip type, amount, currency and recipient where applicable",
+      "evidence": "D TP1 DD1",
+      "source_ids": [
+        "TP1",
+        "DD1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP016",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Total reconciliation: tip included exactly once in payable total, with local tax treatment",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP017",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Client-tampered tip percentage, amount or total; server validation and no unauthorized side effects",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP018",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Stale quote after order modification or tip setting change: recompute, reject or require confirmation as specified",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP019",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Retry/idempotency must not duplicate tip or alter the original accepted amount",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP020",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Cancellation/partial/full refund: verify tip retention or refund and amount reconciliation at order/payment boundary only",
+      "evidence": "D TP1",
+      "source_ids": [
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP021",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Tip changes must not alter physical kitchen load unless explicitly configured; verify monetary throttling base separately",
+      "evidence": "D TP1 FT8",
+      "source_ids": [
+        "TP1",
+        "FT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "TP022",
+      "section": "Tips and gratuity",
+      "scope": "core",
+      "target": "Tips contribution to minimum purchase, gift eligibility and promotion thresholds is an explicit policy, not assumed",
+      "evidence": "D TP1 CG4",
+      "source_ids": [
+        "TP1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP001",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Discover zero-price, fixed promotional price, minimum price floor or other fiscal pricing strategies; distinguish gift identity from payable amount",
+      "evidence": "D GP1 GP2 CG4",
+      "source_ids": [
+        "GP1",
+        "GP2",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP002",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Identify configuration source and scope: market, fiscal regime, currency, restaurant, channel, promotion, POS; resolve precedence and defaults",
+      "evidence": "D GP1 GP4",
+      "source_ids": [
+        "GP1",
+        "GP4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP003",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Distinguish one minor unit from one major unit (e.g. 0.01 vs 1.00 in two-decimal currency); do not hardcode cents",
+      "evidence": "D GP1 GP4",
+      "source_ids": [
+        "GP1",
+        "GP4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP004",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Apply price strategy independently to item gift and combo gift; mixed cart may contain both",
+      "evidence": "D GP1 GP2",
+      "source_ids": [
+        "GP1",
+        "GP2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP005",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Validate configured nominal amount: zero, negative, one minor unit, one major unit, amount above normal price, unsupported precision",
+      "evidence": "D GP1",
+      "source_ids": [
+        "GP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP006",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Separate price per unit, per reward instance, per gift line and per order; quantity 1 and multiple",
+      "evidence": "D GP1 CG4",
+      "source_ids": [
+        "GP1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP007",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Combo gift nominal price at parent vs constituent allocations: distinguish total nominal price from per-child minimum",
+      "evidence": "D GP2",
+      "source_ids": [
+        "GP2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP008",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Allocate nominal combo amount to child items with different tax categories, including rounding remainder; sum agrees with parent where required",
+      "evidence": "D GP2 GP3",
+      "source_ids": [
+        "GP2",
+        "GP3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP009",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "If mandatory minimum applies per fiscal line, handle total too small for every component; explicit error or permitted allocation policy",
+      "evidence": "D GP2 GP3",
+      "source_ids": [
+        "GP2",
+        "GP3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP010",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Gift base price with free/paid modifiers and paid combo upgrades; determine whether nominal price covers base or full selection",
+      "evidence": "D GP1 CG4",
+      "source_ids": [
+        "GP1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP011",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Preserve original list price, effective gift price, discount amount and reward identity; no double charge or double discount",
+      "evidence": "D GP1 CG4",
+      "source_ids": [
+        "GP1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP012",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Paid and gift copies of same underlying item or combo retain separate prices and modifier selections",
+      "evidence": "D GP1 CG4",
+      "source_ids": [
+        "GP1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP013",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Additional discounts and stacking: respect configured fiscal floor if one exists, including 100% discount",
+      "evidence": "D GP1 CG6",
+      "source_ids": [
+        "GP1",
+        "CG6"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP014",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Nominal gift contributes to eligible spend, minimum order, delivery threshold and promotion calculation only as specified",
+      "evidence": "D GP1 CG4",
+      "source_ids": [
+        "GP1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP015",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Tip percentage base includes or excludes nominal gift and gift extras according to local rules",
+      "evidence": "D GP1 TP1",
+      "source_ids": [
+        "GP1",
+        "TP1"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP016",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Tax base: effective price, pre-discount amount or other approved fiscal basis; tax inclusive/exclusive, zero-rated and mixed rates",
+      "evidence": "D GP3 GP4 GP5",
+      "source_ids": [
+        "GP3",
+        "GP4",
+        "GP5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP017",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Calculate tax and allocate rounding at local line/order precision; preserve payable and receipt sum invariants",
+      "evidence": "D GP3 GP4",
+      "source_ids": [
+        "GP3",
+        "GP4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP018",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Currency with zero, two or three decimal places; validate nominal unit conversion and serialization",
+      "evidence": "D GP1 GP4",
+      "source_ids": [
+        "GP1",
+        "GP4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP019",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Fiscal receipt representation: item and combo line(s), quantity, effective unit price, discount, tax; reconcile order and fiscal totals without presuming receipt schema",
+      "evidence": "D GP4 GP5",
+      "source_ids": [
+        "GP4",
+        "GP5"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP020",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Market/store policy changes between quote and submit; revalidate, preserve or require confirmation according to versioned contract",
+      "evidence": "D GP1 GP4",
+      "source_ids": [
+        "GP1",
+        "GP4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP021",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Gift price missing, invalid or unavailable from configuration: explicit fallback or validation error; do not silently choose zero or one",
+      "evidence": "D GP1 CG4",
+      "source_ids": [
+        "GP1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP022",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Gift revoked or replaced after cart change: remove/recalculate nominal charge and entitlement exactly once",
+      "evidence": "D GP1 CG4",
+      "source_ids": [
+        "GP1",
+        "CG4"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP023",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Changing only gift price must preserve physical workload under physical capacity policies; evaluate monetary threshold separately",
+      "evidence": "D GP1 FT7 FT8",
+      "source_ids": [
+        "GP1",
+        "FT7",
+        "FT8"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP024",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Negative direct API attempts: forged zero-price gift, bypass floor, forged nominal price or wrong currency",
+      "evidence": "D GP1 DD2",
+      "source_ids": [
+        "GP1",
+        "DD2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP025",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Price/validate/submit/retrieve/receipt/payment boundary: same effective price and total under same snapshot",
+      "evidence": "D GP1 GP2",
+      "source_ids": [
+        "GP1",
+        "GP2"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP026",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Cancellation and partial refund of nominal gift or combo component: local refundable amount/allocation; never assume retail price refund",
+      "evidence": "D GP1 GP3",
+      "source_ids": [
+        "GP1",
+        "GP3"
+      ],
+      "suggested_priority": "P0"
+    },
+    {
+      "id": "GP027",
+      "section": "Nominal-price gifts and fiscal pricing",
+      "scope": "core",
+      "target": "Retry and duplicate submission: one nominal charge and one entitlement consumption; rejected order leaves no unauthorized effects",
+      "evidence": "D GP1 GP4",
+      "source_ids": [
+        "GP1",
+        "GP4"
+      ],
+      "suggested_priority": "P0"
     }
   ],
   "extensions": [
@@ -5516,6 +6132,15 @@
         "GT"
       ],
       "count": 53,
+      "as_of": "2026-12-06"
+    },
+    {
+      "path": "sysadmin-analytics-agent-kb/research/digital-ordering-agent/tips-and-nominal-gifts.md",
+      "prefixes": [
+        "TP",
+        "GP"
+      ],
+      "count": 49,
       "as_of": "2026-12-06"
     }
   ]
