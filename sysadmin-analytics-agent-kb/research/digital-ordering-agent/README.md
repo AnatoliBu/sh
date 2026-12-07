@@ -16,6 +16,14 @@ Use [migration-parity.schema.json](migration-parity.schema.json) for comparisons
 The monolith is an observable reference, not automatically the correct oracle;
 keep approved behavior, actual legacy result and intentional changes distinct.
 
+## Progress tracking
+
+Maintain the corporate-local tracker from [progress tracking](progress-tracking.md)
+and [progress-template.json](progress-template.json). Update it after each
+meaningful batch and before reporting results. Track M0–M7 and individual
+functional slices separately, with evidence, blockers and next actions.
+Never publish filled trackers here.
+
 ## Inputs and reading order
 
 1. Read this file and [product discovery questionnaire](questionnaire.md).

@@ -1,0 +1,1374 @@
+{
+  "schema_version": 1,
+  "notice": "Blank public template. Populate only in approved corporate storage. No corporate data or live progress belongs in the public research repository.",
+  "as_of": null,
+  "iteration": 0,
+  "scope": {
+    "baseline_revision": null,
+    "target_revision": null,
+    "baseline_environment": null,
+    "target_environment": null,
+    "configuration_snapshot": null,
+    "reference_catalog_revision": null
+  },
+  "current_focus": [],
+  "milestones": [
+    {
+      "id": "M0",
+      "status": "not_started",
+      "evidence": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "M1",
+      "status": "not_started",
+      "evidence": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "M2",
+      "status": "not_started",
+      "evidence": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "M3",
+      "status": "not_started",
+      "evidence": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "M4",
+      "status": "not_started",
+      "evidence": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "M5",
+      "status": "not_started",
+      "evidence": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "M6",
+      "status": "not_started",
+      "evidence": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "M7",
+      "status": "not_started",
+      "evidence": [],
+      "next_action": null,
+      "blocker_ids": []
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "F01",
+      "name": "MenuItem and modifiers",
+      "scope": "core",
+      "candidate_prefixes": [
+        "OG",
+        "MC",
+        "OC",
+        "M",
+        "C"
+      ],
+      "question_ids": [
+        "Q002",
+        "Q005",
+        "Q006",
+        "Q008",
+        "Q009",
+        "Q010"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F02",
+      "name": "Combo composition",
+      "scope": "core",
+      "candidate_prefixes": [
+        "OG",
+        "MC",
+        "OC",
+        "M",
+        "C"
+      ],
+      "question_ids": [
+        "Q002",
+        "Q005",
+        "Q007",
+        "Q008",
+        "Q009",
+        "Q010"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F03",
+      "name": "Item gift and combo gift validation",
+      "scope": "core",
+      "candidate_prefixes": [
+        "GF",
+        "OG",
+        "GT"
+      ],
+      "question_ids": [
+        "Q011",
+        "Q012",
+        "Q015"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F04",
+      "name": "Gift pricing and fiscal/POS rules",
+      "scope": "core",
+      "candidate_prefixes": [
+        "GP",
+        "GF"
+      ],
+      "question_ids": [
+        "Q013",
+        "Q014",
+        "Q025",
+        "Q026"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F05",
+      "name": "Order discount eligibility",
+      "scope": "core",
+      "candidate_prefixes": [
+        "DE",
+        "DV"
+      ],
+      "question_ids": [
+        "Q016",
+        "Q017",
+        "Q018",
+        "Q022"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F06",
+      "name": "Discount calculation, stacking and allocation",
+      "scope": "core",
+      "candidate_prefixes": [
+        "DC",
+        "C",
+        "DV"
+      ],
+      "question_ids": [
+        "Q019",
+        "Q020",
+        "Q021",
+        "Q025"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F07",
+      "name": "Tips, taxes, fees and totals",
+      "scope": "core",
+      "candidate_prefixes": [
+        "TP",
+        "C",
+        "GP"
+      ],
+      "question_ids": [
+        "Q023",
+        "Q024",
+        "Q025",
+        "Q026"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F08",
+      "name": "Restaurant schedules and configuration",
+      "scope": "core",
+      "candidate_prefixes": [
+        "FT",
+        "ST"
+      ],
+      "question_ids": [
+        "Q027",
+        "Q028",
+        "Q029",
+        "Q030"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F09",
+      "name": "ASAP",
+      "scope": "core",
+      "candidate_prefixes": [
+        "AT"
+      ],
+      "question_ids": [
+        "Q031",
+        "Q032",
+        "Q035"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F10",
+      "name": "Custom time and available slots",
+      "scope": "core",
+      "candidate_prefixes": [
+        "ST",
+        "FT"
+      ],
+      "question_ids": [
+        "Q030",
+        "Q033",
+        "Q034",
+        "Q035"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F11",
+      "name": "Kitchen preparation time",
+      "scope": "core",
+      "candidate_prefixes": [
+        "KP",
+        "GT"
+      ],
+      "question_ids": [
+        "Q036",
+        "Q037",
+        "Q038"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F12",
+      "name": "Order throttling",
+      "scope": "core",
+      "candidate_prefixes": [
+        "TH",
+        "CP",
+        "TV"
+      ],
+      "question_ids": [
+        "Q039",
+        "Q040",
+        "Q041",
+        "Q042"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F13",
+      "name": "Delivery time and location",
+      "scope": "core",
+      "candidate_prefixes": [
+        "DT"
+      ],
+      "question_ids": [
+        "Q043",
+        "Q044",
+        "Q045"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F14",
+      "name": "Order validation and cross-feature interactions",
+      "scope": "core",
+      "candidate_prefixes": [
+        "OV",
+        "TV",
+        "GT",
+        "X"
+      ],
+      "question_ids": [
+        "Q004",
+        "Q046",
+        "Q047",
+        "Q049"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F15",
+      "name": "Order submission and lifecycle",
+      "scope": "core",
+      "candidate_prefixes": [
+        "O",
+        "X"
+      ],
+      "question_ids": [
+        "Q048",
+        "Q049"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F16",
+      "name": "Minimal payment boundary",
+      "scope": "payment_boundary",
+      "candidate_prefixes": [
+        "P"
+      ],
+      "question_ids": [
+        "Q052"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "not_started",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    },
+    {
+      "id": "F17",
+      "name": "Menu synchronization (deferred)",
+      "scope": "deferred",
+      "candidate_prefixes": [
+        "M",
+        "X"
+      ],
+      "question_ids": [
+        "Q051"
+      ],
+      "stages": {
+        "discovery": {
+          "status": "deferred",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "reference_review": {
+          "status": "deferred",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "coverage_audit": {
+          "status": "deferred",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "test_design": {
+          "status": "deferred",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "implementation": {
+          "status": "deferred",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "monolith_execution": {
+          "status": "deferred",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "baseline": {
+          "status": "deferred",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "parity": {
+          "status": "deferred",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        },
+        "architecture_specific": {
+          "status": "deferred",
+          "evidence": [],
+          "next_action": null,
+          "blocker_ids": []
+        }
+      },
+      "local_obligation_ids": [],
+      "scenario_ids": [],
+      "next_action": null,
+      "blocker_ids": []
+    }
+  ],
+  "metrics": {
+    "questionnaire": null,
+    "candidates": null,
+    "monolith_coverage": null,
+    "target_coverage": null,
+    "baseline": null,
+    "parity": null,
+    "architecture": null
+  },
+  "blockers": [],
+  "decisions": [],
+  "recent_changes": [],
+  "next_actions": [],
+  "artifact_refs": {
+    "questionnaire": null,
+    "coverage_monolith": null,
+    "coverage_target": null,
+    "baseline_manifest": null,
+    "parity_report": null,
+    "configuration_map": null,
+    "business_rule_catalog": null,
+    "operation_pipeline": null
+  }
+}

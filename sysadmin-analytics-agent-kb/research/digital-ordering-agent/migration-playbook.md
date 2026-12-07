@@ -19,6 +19,14 @@ Use the [questionnaire](questionnaire.md), [candidate catalog](coverage-catalog.
 [parity report schema](migration-parity.schema.json). The industry catalog
 is a discovery aid, not the baseline and not a required feature list.
 
+## Progress and iteration tracking
+
+Use [progress tracking](progress-tracking.md) and a corporate-local copy of
+[progress-template.json](progress-template.json). Track overall gates and
+per-slice substeps; M3 includes audit, design, implementation and execution,
+while M4 freezes the baseline. Update after each work batch with linked
+artifacts, actual run evidence, unresolved blockers and next actions.
+
 ## Phases and gates
 
 | Stage | Work | Exit evidence |
